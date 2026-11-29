@@ -75,8 +75,8 @@ BOOKS = {
 "bobine-la-methode": {
  "kind": ("Production method · video content", "Méthode de production · contenu vidéo"),
  "pages": ("265 pages", "265 pages"),
- "line": ("A production method for video content: planning, a single shooting day that yields a month of publications, AI-assisted editing, and selling the result. The PDF edition is sold on Bobine.",
-          "Une méthode de production de contenu vidéo : la planification, une seule journée de tournage pour un mois de publications, le montage assisté par IA et la vente. L’édition PDF est vendue sur Bobine."),
+ "line": ("A production method for video content: planning, a single shooting day that yields a month of publications, AI-assisted editing, and selling the result. The book is sold on Bobine.",
+          "Une méthode de production de contenu vidéo : la planification, une seule journée de tournage pour un mois de publications, le montage assisté par IA et la vente. Le livre est vendu sur Bobine."),
 },
 "unifi-ground-up": {
  "kind": ("Technical manual · enterprise network design on UniFi", "Manuel technique · conception de réseaux d’entreprise sur UniFi"),

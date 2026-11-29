@@ -1,0 +1,124 @@
+# Portfolio cards: one short tag, one plain sentence (the main point of the site) and four technology logos.
+# Every card shows the same amount of text, so the grid stays even. Keys of "logos" are in logos.py.
+CARDS = {
+    "thales": {
+        "tag": ("Trading school", "École de trading"),
+        "line": ("A French course that teaches options trading, with practice on simulated money.",
+                 "Un cours en français pour apprendre à trader les options, avec de l’argent fictif."),
+        "logos": ["astro", "supabase", "stripe", "claude"]},
+    "siteproof": {
+        "tag": ("Contractor app", "App pour artisans"),
+        "line": ("Contractors keep the photos, logs and reports of every job in one place.",
+                 "Les artisans gardent les photos, journaux et rapports de chaque chantier au même endroit."),
+        "logos": ["nextdotjs", "postgresql", "supabase", "tailwindcss"]},
+    "graal": {
+        "tag": ("Explainer and novel", "Exposé et roman"),
+        "line": ("Shows what happens to the economy if AI replaces most jobs, then tells it as a novel.",
+                 "Montre ce que devient l’économie si l’IA remplace la plupart des emplois, puis le raconte en roman."),
+        "logos": ["html5", "javascript", "nodedotjs", "vercel"]},
+    "cyvaren": {
+        "tag": ("App security", "Sécurité des apps"),
+        "line": ("Reads the code of an app built with AI and shows where it is exposed, with the fix.",
+                 "Lit le code d’une app faite avec l’IA et montre où elle est exposée, avec la correction."),
+        "logos": ["typescript", "nextdotjs", "fastify", "drizzle"]},
+    "keystone": {
+        "tag": ("Home management", "Gestion de maison"),
+        "line": ("Helps homeowners understand their house, keep its records and plan every repair.",
+                 "Aide les propriétaires à comprendre leur maison, garder ses dossiers et prévoir chaque réparation."),
+        "logos": ["react", "typescript", "supabase", "vite"]},
+    "uplink": {
+        "tag": ("IT training", "Formation IT"),
+        "line": ("Takes you from help desk to network engineer with real tickets, labs and practice exams.",
+                 "Mène du support informatique à l’ingénierie réseau avec de vrais tickets, des labos et des examens blancs."),
+        "logos": ["react", "typescript", "postgresql", "stripe"]},
+    "etali": {
+        "tag": ("Small business tool", "Outil pour entrepreneurs"),
+        "line": ("Helps people in Africa turn what they know how to do into a working business.",
+                 "Aide les gens en Afrique à transformer leur savoir-faire en une vraie activité."),
+        "logos": ["nextdotjs", "react", "tailwindcss", "prisma"]},
+    "paradoxe-studio": {
+        "tag": ("AI video studio", "Studio vidéo IA"),
+        "line": ("Turns a one-sentence idea into a finished video episode, and you approve each step.",
+                 "Transforme une idée d’une phrase en épisode vidéo fini, et vous validez chaque étape."),
+        "logos": ["javascript", "html5", "css3", "claude"]},
+    "ocd-live": {
+        "tag": ("Live-selling bookings", "Réservation de lives"),
+        "line": ("Lets entrepreneurs book a live-selling session on TikTok, in the studio or remotely.",
+                 "Permet aux entrepreneurs de réserver une vente en direct sur TikTok, au studio ou à distance."),
+        "logos": ["html5", "javascript", "claude", "googlechrome"]},
+    "saga-1884": {
+        "tag": ("Novel in French", "Roman en français"),
+        "line": ("A free novel in French about an invented dictatorship in the real Cameroon.",
+                 "Un roman gratuit en français sur une dictature inventée dans le vrai Cameroun."),
+        "logos": ["javascript", "threedotjs", "python", "vercel"]},
+    "cameroun-citoyen": {
+        "tag": ("Civic guide", "Guide civique"),
+        "line": ("Explains Cameroon’s political parties and elections so voters can compare them.",
+                 "Explique les partis politiques et les élections du Cameroun pour que chacun puisse comparer."),
+        "logos": ["react", "threedotjs", "javascript", "vercel"]},
+    "bobine": {
+        "tag": ("AI video editor", "Montage vidéo IA"),
+        "line": ("You film on your phone and Bobine edits the video for you, in French or English.",
+                 "Vous filmez avec votre téléphone et Bobine fait le montage, en français ou en anglais."),
+        "logos": ["react", "vite", "supabase", "stripe"]},
+    "rushes": {
+        "tag": ("Film discovery", "Découverte de films"),
+        "line": ("Watch movie trailers one by one to find what to watch, and where to stream it.",
+                 "Regardez les bandes-annonces une à une pour choisir un film, et où le voir."),
+        "logos": ["javascript", "themoviedatabase", "youtube", "vercel"]},
+    "mosaic": {
+        "tag": ("Study app", "App d’étude"),
+        "line": ("Turns your lessons into clear notes, then has you explain them in your own words.",
+                 "Transforme vos cours en notes claires, puis vous les fait expliquer avec vos mots."),
+        "logos": ["nextdotjs", "supabase", "webassembly", "claude"]},
+    "african-playhouse": {
+        "tag": ("African games", "Jeux africains"),
+        "line": ("Play traditional African board games, like Oware and Songo, in your browser.",
+                 "Jouez aux jeux de société africains, comme l’awalé et le songo, dans votre navigateur."),
+        "logos": ["react", "supabase", "netlify", "javascript"]},
+    "ndamba": {
+        "tag": ("Football coaching", "Coaching de football"),
+        "line": ("A football app that helps coaches train and follow players at every level.",
+                 "Une app de football qui aide les entraîneurs à former et suivre les joueurs à tous les niveaux."),
+        "logos": ["react", "vite", "unity", "claude"]},
+    "express-union-next": {
+        "tag": ("Money transfer concept", "Concept de transfert"),
+        "line": ("A concept app to send and manage money with Express Union from one account.",
+                 "Un concept d’app pour envoyer et gérer son argent chez Express Union depuis un seul compte."),
+        "logos": ["react", "typescript", "vite", "tailwindcss"]},
+    "terraguard-cm": {
+        "tag": ("Land evidence", "Preuves foncières"),
+        "line": ("Helps people in Cameroon protect proof of their land and check a plot before buying.",
+                 "Aide à protéger les preuves de son terrain au Cameroun et à vérifier une parcelle avant l’achat."),
+        "logos": ["nextdotjs", "postgresql", "fastify", "solidity"]},
+    "sebene": {
+        "tag": ("Party DJ", "DJ de soirée"),
+        "line": ("A party DJ app that plays only the best part of every song.",
+                 "Une app de DJ qui ne joue que le meilleur passage de chaque chanson."),
+        "logos": ["spotify", "javascript", "nodedotjs", "vercel"]},
+    "lemon-connect-cameroon": {
+        "tag": ("Internet explainer", "L’Internet expliqué"),
+        "line": ("Shows, step by step, why the Internet in Cameroon is slow and expensive.",
+                 "Montre, étape par étape, pourquoi Internet est lent et cher au Cameroun."),
+        "logos": ["react", "typescript", "d3dotjs", "vitest"]},
+    "cameroun-terre-republique": {
+        "tag": ("Land and citizenship", "Terre et citoyenneté"),
+        "line": ("Explains land history, land law and citizenship in Cameroon in plain words.",
+                 "Explique l’histoire, le droit foncier et la citoyenneté au Cameroun, simplement."),
+        "logos": ["preact", "supabase", "d3dotjs", "typescript"]},
+    "lemon": {
+        "tag": ("Business networks", "Réseaux d’entreprise"),
+        "line": ("Designs and installs WiFi, cameras and phone systems for businesses.",
+                 "Conçoit et installe le Wi-Fi, les caméras et la téléphonie des entreprises."),
+        "logos": ["nextdotjs", "react", "stripe", "vercel"]},
+    "pocketwell": {
+        "tag": ("Grocery savings", "Économies de courses"),
+        "line": ("Shows your coupons, list and budget on one screen, so you know the total before checkout.",
+                 "Affiche coupons, liste et budget sur un seul écran, pour connaître le total avant la caisse."),
+        "logos": ["nextdotjs", "turso", "drizzle", "claude"]},
+    "racines-reseaux": {
+        "tag": ("Farming game", "Jeu de ferme"),
+        "line": ("A pixel-art game set in Cameroon where you farm, trade and repair village networks.",
+                 "Un jeu en pixel art au Cameroun : on cultive, on commerce et on répare les réseaux du village."),
+        "logos": ["godotengine", "python", "json", "vercel"]},
+}

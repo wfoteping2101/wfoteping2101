@@ -82,7 +82,7 @@ BOOK_META = {
     "bobine-la-methode": {"title": "Bobine, la méthode", "subtitle": "Planifier, filmer, monter et vendre avec l'IA", "year": "2026", "color": "#16130F", "ink": "#E9B44C", "seed": "bobine-la-methode",
         "desc_en": "A complete method for creators: an idea bank, one shooting day for a month of content, editing with an AI editor, publishing and selling.",
         "desc_fr": "Une méthode complète pour les créateurs : une banque d'idées, une journée de tournage pour un mois de contenu, le montage avec un monteur IA, la publication et la vente.",
-        "music": "clair", "buy": [("Buy the PDF on Bobine", "Acheter le PDF sur Bobine", "https://bobine-tau.vercel.app/livre")]},
+        "music": "clair", "buy": [("Buy the book on Bobine", "Acheter le livre sur Bobine", "https://bobine-tau.vercel.app/livre")]},
     "la-richesse-silencieuse": {"title": "La Richesse Silencieuse", "subtitle": "Le guide d'investissement de la diaspora africaine", "year": "2026", "color": "#0C2A20", "ink": "#E6CB8E", "seed": "richesse-silencieuse",
         "desc_en": "An investing guide for salaried members of the African diaspora. It names the pressure to build back home, shows why many of those emotional investments never pay back, and gives a simple method: save, buy index funds, protect the family, and help relatives within a set limit.",
         "desc_fr": "Un guide d'investissement pour les salariés de la diaspora africaine. Il nomme la pression de construire au pays, montre pourquoi tant de ces investissements affectifs ne rapportent jamais, et propose une méthode simple : épargner, acheter des fonds indiciels, protéger la famille, et aider les proches dans une limite fixée.",

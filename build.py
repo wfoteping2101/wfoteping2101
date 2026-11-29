@@ -9,6 +9,8 @@ import salon as SALON
 READING = SALON.available()  # books whose table of contents is present; their text lives in the protected backend
 from covers import cover_svg
 from eng import ENG, LAYERS, COLS, NOTE
+from cards import CARDS
+from logos import LOGOS
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dist")
 E = html.escape
@@ -88,9 +90,20 @@ def visit_link(p, cls="pc-visit"):
     if not p["url"]: return ""
     return f'<a class="{cls}" href="{E(p["url"])}" target="_blank" rel="noopener">{t("Visit", "Visiter")} &#8599;</a>'
 
+def _lum(h):
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+def tech_chip(k):
+    name, col, path = LOGOS[k]
+    dark = _lum(col) > 0.4  # light brand colours sit on a dark tile, dark ones on a white tile
+    return f'<li><span class="tl{" dk" if dark else ""}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="{col}" d="{path}"/></svg></span><span class="tn">{E(name)}</span></li>'
+
 def platform_card(p):
-    f = frp(p["slug"]); s = p["slug"]
-    return f"""<article class="card pcard rv"><a class="pc-shot" href="/portfolio/{s}" tabindex="-1" aria-hidden="true"><figure class="shot" style="margin:0"><img src="/assets/shots/{p['shot']}.webp" alt="" loading="lazy"></figure></a>{plabel(p)}<h3><a href="/portfolio/{s}">{E(p['title'])}</a></h3><p style="margin:0;color:var(--encre)">{tf(p['line'], f, 'line')}</p>{eng_chips(s)}<p class="mono muted" style="margin:0;font-size:12px">{tf(p['status'], f, 'status')}</p><p class="pc-links"><a href="/portfolio/{s}">{t('Details', 'Détails')} &rarr;</a><a href="/guides/{s}">{t('How to use', 'Mode d’emploi')} &rarr;</a>{visit_link(p)}</p></article>"""
+    s = p["slug"]; c = CARDS[s]
+    techs = "".join(tech_chip(k) for k in c["logos"][:4])
+    return f"""<article class="card pcard rv"><a class="pc-shot" href="/portfolio/{s}" tabindex="-1" aria-hidden="true"><img src="/assets/shots/{p['shot']}.webp" alt="" loading="lazy"></a><p class="pc-meta"><b>N° {E(p["n"])}</b><span>{t(*c["tag"])}</span></p><h3><a href="/portfolio/{s}">{E(p['title'])}</a></h3><p class="pc-line">{t(*c["line"])}</p><ul class="techs" aria-label="Technologies">{techs}</ul><p class="pc-links"><a href="/portfolio/{s}">{t('Details', 'Détails')} &rarr;</a><a href="/guides/{s}">{t('How to use', 'Mode d’emploi')} &rarr;</a>{visit_link(p)}</p></article>"""
 
 def hero_art():
     return """<div class="glass rv" aria-hidden="true"><canvas id="hero-canvas"></canvas><canvas class="glass-fallback" id="hero-2d"></canvas></div>"""
@@ -108,10 +121,10 @@ def page_home():
 <div>{hero_art()}<div class="hero-aside rv"><div class="kv"><span>{t('Trade', 'Métier')}</span><span>{t('Senior network administrator, cloud and infrastructure', 'Administrateur réseau senior, cloud et infrastructure')}</span></div><div class="kv"><span>{t('Temperament', 'Tempérament')}</span><span>{t('Serial entrepreneur, hobby entrepreneur, and I love it', 'Entrepreneur en série, entrepreneur par passion, et j’adore ça')}</span></div><div class="kv"><span>{t('Ventures', 'Projets')}</span><span>Uplink IT Academy, Bobine, Lemon Network Solutions, Droit Facile, Peel, Zeste</span></div><div class="kv"><span>{t('Writing', 'Écriture')}</span><span>{t('Essays and a novel in French, technical books in English', 'Essais et roman en français, livres techniques en anglais')}</span></div><div class="kv"><span>{t('Certifications', 'Certifications')}</span><span>Cisco CCNA, Microsoft Azure Administrator (AZ-104)</span></div></div></div></div></section>
 <div class="wrap"><div class="stats rv">{"".join(f'<div class="stat"><b>{v}</b><span>{t(en, fr)}</span></div>' for v, en, fr in stats)}</div></div>
 
-<section class="block wrap" id="portfolio"><div class="sec-head"><span class="label rv"><b>01</b><span>Portfolio</span></span><div class="row rv"><h2>{t('Platforms I designed and built.', 'Plateformes que j’ai conçues et construites.')}</h2><a class="btn ghost small" href="/portfolio">{t(f'All {n} platforms', f'Les {n} plateformes')} &rarr;</a></div></div><div class="grid g3">{"".join(platform_card(p) for p in C.PROJECTS[:6])}</div></section>
+<section class="block wrap" id="portfolio"><div class="sec-head"><span class="label rv"><b>01</b><span>Portfolio</span></span><div class="row rv"><h2>{t('Platforms I designed and built.', 'Plateformes que j’ai conçues et construites.')}</h2><a class="btn ghost small" href="/portfolio">{t(f'All {n} platforms', f'Les {n} plateformes')} &rarr;</a></div></div><div class="pgrid">{"".join(platform_card(p) for p in C.PROJECTS[:6])}</div></section>
 
 <section class="block wrap"><div class="sec-head"><span class="label rv"><b>02</b><span>{t('Books', 'Livres')}</span></span><div class="row rv"><h2>{t('Essays, a novel and technical books.', 'Essais, roman et livres techniques.')}</h2><a class="btn ghost small" href="/books">{t('All books', 'Tous les livres')} &rarr;</a></div></div>
-<div class="bookcase rv">{"".join(tome(b) for b in C.BOOKS[:3])}</div></section>
+<div class="library rv">{"".join(book_tile(b) for b in C.BOOKS[:6])}</div></section>
 
 <section class="block wrap"><div class="card rv" style="padding:clamp(24px,4vw,44px);gap:16px"><span class="label"><b>03</b><span>Services</span></span><h2>{t('Work with me.', 'Travailler avec moi.')}</h2><p class="lede">{t('Platforms, networks, books, video and content systems, in French and English. Prices are published; every project starts with a brief and a written quote.', 'Plateformes, réseaux, livres, vidéo et systèmes de contenu, en français et en anglais. Les prix sont affichés ; chaque projet commence par un brief et un devis écrit.')}</p><p class="cta-row"><a class="btn cobalt" href="/services">{t('Services and prices', 'Services et tarifs')}</a><a class="btn ghost" href="/services#brief">{t('Send a brief', 'Envoyer un brief')}</a></p></div></section>"""
     return head("", C.SITE["description"], "/", THREE) + header("home") + body + footer()
@@ -177,9 +190,9 @@ def prose(blocks):
 def page_portfolio():
     live = [p for p in C.PROJECTS if p["url"]]; private = [p for p in C.PROJECTS if not p["url"]]
     n = len(C.PROJECTS)
-    body = f"""<section class="block wrap" style="padding-bottom:20px"><span class="label rv"><b>Portfolio</b><span>{t(f'{n} platforms', f'{n} plateformes')}</span></span><h1 class="rv" style="margin:16px 0 14px">Portfolio.</h1><p class="lede rv">{t('Software systems designed and built across technical education, civic information, financial services, media, games and network engineering. Each record opens with an engineering summary: my role, size of the codebase, a system architecture diagram, the stack by layer and the key design decisions with their trade-offs. It continues with the problem statement, contribution, architecture, method and data, verification and limitations, followed by a guided tour of the actual screens.', 'Systèmes logiciels conçus et réalisés dans les domaines de la formation technique, de l’information civique, des services financiers, des médias, du jeu et de l’ingénierie réseau. Chaque fiche suit la même structure : problématique, contribution, architecture, méthode et données, vérification et limites, suivie d’une visite guidée des écrans réels.')}</p></section>
-<section class="block wrap" style="padding-top:10px"><div class="sec-head"><span class="label rv"><b>{t('Live', 'En ligne')}</b><span>{len(live)}</span></span></div><div class="grid g3">{"".join(platform_card(p) for p in live)}</div></section>
-<section class="block wrap" style="padding-top:0"><div class="sec-head"><span class="label rv"><b>{t('Private', 'Privé')}</b><span>{len(private)}</span></span><p class="muted rv" style="margin:0">{t('Not public. Walkthrough on request.', 'Non publiques. Démonstration sur demande.')}</p></div><div class="grid g3">{"".join(platform_card(p) for p in private)}</div></section>"""
+    body = f"""<section class="block wrap" style="padding-bottom:20px"><span class="label rv"><b>Portfolio</b><span>{t(f'{n} platforms', f'{n} plateformes')}</span></span><h1 class="rv" style="margin:16px 0 14px">Portfolio.</h1><p class="lede rv">{t('Software I designed and built. Open a project for its details, a guided tour of the screens and the engineering record.', 'Des logiciels que j’ai conçus et construits. Ouvrez un projet pour voir ses détails, une visite guidée des écrans et le dossier d’ingénierie.')}</p></section>
+<section class="block wrap" style="padding-top:10px"><div class="sec-head"><span class="label rv"><b>{t('Live', 'En ligne')}</b><span>{len(live)}</span></span></div><div class="pgrid">{"".join(platform_card(p) for p in live)}</div></section>
+<section class="block wrap" style="padding-top:0"><div class="sec-head"><span class="label rv"><b>{t('Private', 'Privé')}</b><span>{len(private)}</span></span><p class="muted rv" style="margin:0">{t('Not public. Walkthrough on request.', 'Non publiques. Démonstration sur demande.')}</p></div><div class="pgrid">{"".join(platform_card(p) for p in private)}</div></section>"""
     return head("Portfolio", "Software platforms designed and built by William Foteping.", "/portfolio") + header("portfolio") + body + footer()
 
 def eng_chips(slug, cls="chips"):
@@ -237,22 +250,71 @@ def page_project(p, prev, nxt):
 <nav class="cta-row" style="margin-top:48px;justify-content:space-between" aria-label="Platforms"><a class="btn ghost small" href="/portfolio/{prev['slug']}">&larr; {E(prev['title'])}</a><a class="btn ghost small" href="/portfolio/{nxt['slug']}">{E(nxt['title'])} &rarr;</a></nav></div></div></section>"""
     return head(p["title"], p["line"], f"/portfolio/{p['slug']}") + header("portfolio") + body + footer()
 
-def salon_card(b):
+TOCS = {b["slug"]: b["sections"] for b in SALON.load_books()}
+
+def book_links(b, f):
+    """The book's links without any PDF: (label_en, label_fr, url). The first reading link is the Read button."""
+    fw = f.get("where", [])
+    out = []
+    for i, (l, u) in enumerate(b["where"]):
+        if "pdf" in (l + u).lower(): continue
+        out.append((l, fw[i][0] if i < len(fw) else l, u))
+    return out
+
+def read_target(b, f):
+    if b.get("free"): return (f"/lire/{b['free']}", "Read the book", "Lire le livre")
+    for l, lf, u in book_links(b, f):
+        if l.lower().startswith(("read", "sample", "see")): return (u, l, lf)
+    return None
+
+def cover_block(b, cls="cover art"):
     f = frb(b["slug"])
-    if b["free"]:
-        cta = f'<a class="btn cobalt small" href="/lire/{b["free"]}">{t("Read online", "Lire en ligne")} &rarr;</a>'
-    else:
-        cta = f'<span class="notice">{t("In progress. Free to read here when published.", "En cours d’écriture. Lisible gratuitement ici à sa parution.")}</span>'
-    return f"""<article class="card salon-card" style="--bk:{b['color']};--bk-ink:{b['ink']}"><div class="cover art mini" style="--bk:{b['color']};--bk-ink:{b['ink']}">{cover_art(b['slug'], b['color'], b['ink'])}<span class="bt">{E(b['title'])}</span><span class="by">{E(C.SITE['name'])}</span></div><div><span class="label"><b data-free-slug="{E(b['free'])}">{t('Free', 'Gratuit')}</b><span>{tf(b['kind'], f, 'kind')}</span></span><h3 style="font-size:22px;margin:8px 0">{E(b['title'])}</h3><p style="margin:0 0 12px;font-size:15px;color:var(--encre)">{tf(b['line'], f, 'line')}</p>{cta}</div></article>"""
+    year = t(b["year"], "En cours") if b["year"] == "In progress" else E(b["year"])
+    return f"""<div class="{cls}" style="--bk:{b['color']};--bk-ink:{b['ink']}">{cover_art(b['slug'], b['color'], b['ink'])}<span class="bn">{E(b['lang'].upper())}</span><span class="bt">{E(b['title'])}</span><span class="by">{E(C.SITE['name'])}</span><span class="bk">{tf(b['kind'], f, 'kind')}<br>{year}</span></div>"""
+
+def book_tile(b):
+    f = frb(b["slug"])
+    sub = f'<b>{t("Free to read", "À lire gratuitement")}</b>' if b.get("free") or any(l.lower().startswith("read online") for l, _ in b["where"]) else tf(b["kind"], f, "kind")
+    return f'<a class="btile" href="/books/{b["slug"]}">{cover_block(b)}<span class="bt-t">{E(b["title"])}</span><span class="bt-s">{sub}</span></a>'
+
+def album_tile(a):
+    u = a["where"][0][1]
+    return f'<a class="btile" href="{E(u)}" target="_blank" rel="noopener"><div class="cover art" style="--bk:{a["color"]};--bk-ink:{a["ink"]}">{cover_art(a["slug"], a["color"], a["ink"])}<span class="bn">WFOSS</span><span class="bt">{E(a["title"])}</span><span class="by">{E(a["artist"])}</span></div><span class="bt-t">{E(a["title"])}</span><span class="bt-s">{t("Album, on Spotify", "Album, sur Spotify")} &#8599;</span></a>'
+
+def page_book(b, prev, nxt):
+    f = frb(b["slug"])
+    rt = read_target(b, f)
+    ext = lambda u: "" if u.startswith("/") else ' target="_blank" rel="noopener"'
+    read = f'<a class="btn cobalt" href="{E(rt[0])}"{ext(rt[0])}>{t(rt[1], rt[2])} &rarr;</a>' if rt else ""
+    others = "".join(f'<a class="btn ghost" href="{E(u)}"{ext(u)}>{t(l, lf)}{"" if u.startswith("/") else " &#8599;"}</a>' for l, lf, u in book_links(b, f) if not rt or u != rt[0])
+    facts = [(("Type", "Genre"), tf(b["kind"], f, "kind")), (("Language", "Langue"), t(b["lang"], {"Français": "Français", "English": "Anglais"}.get(b["lang"], b["lang"]))), (("Year", "Année"), E(b["year"]))]
+    if b.get("pages"): facts.append((("Format", "Format"), tf(b["pages"], f, "pages")))
+    facts_html = "".join(f'<div><span>{t(*k)}</span><span>{v}</span></div>' for k, v in facts)
+    toc = ""
+    secs = TOCS.get(b.get("free") or "")
+    if secs:
+        items, part = [], None
+        for x in secs:
+            if x.get("part") and x["part"] != part:
+                part = x["part"]; items.append(f'<li class="part">{E(part.replace(" \u2014 ", " : ").replace("\u2013", "-"))}</li>')
+            items.append(f'<li>{E(x["title"].replace(" \u2014 ", " : ").replace("\u2013", "-"))}</li>')
+        n = sum(1 for x in secs if x["kind"] == "chapter")
+        toc = f'<details class="bp-toc"><summary>{t(f"Contents, {n} chapters", f"Sommaire, {n} chapitres")}</summary><ol>{"".join(items)}</ol></details>'
+    body = f"""<section class="block wrap"><a class="bp-back" href="/books">&larr; {t('All books', 'Tous les livres')}</a>
+<div class="bp"><div class="bp-cover">{cover_block(b)}</div>
+<div><span class="label"><b>{t(b['lang'], {'Français': 'Français', 'English': 'Anglais'}.get(b['lang'], b['lang']))}</b><span>{E(b['year'])}</span></span><h1>{E(b['title'])}</h1><p class="by">{t('by', 'par')} {E(C.SITE['name'])}</p>
+<p class="lede">{tf(b['line'], f, 'line')}</p>
+<p class="cta-row" style="margin-top:22px">{read}{others}</p>
+<div class="facts">{facts_html}</div>{toc}
+<nav class="cta-row" style="margin-top:44px;justify-content:space-between" aria-label="Books"><a class="btn ghost small" href="/books/{prev['slug']}">&larr; {E(prev['title'])}</a><a class="btn ghost small" href="/books/{nxt['slug']}">{E(nxt['title'])} &rarr;</a></nav></div></div></section>"""
+    return head(b["title"], b["line"], f"/books/{b['slug']}", '<script src="/assets/live.js" defer></script>') + header("books") + body + footer()
 
 def page_books():
-    body = f"""<section class="block wrap" style="padding-bottom:20px"><span class="label rv"><b>{t('Books', 'Livres')}</b><span>{len(C.BOOKS)} {t('titles', 'titres')}</span></span><h1 class="rv" style="margin:16px 0 14px">{t('Books.', 'Livres.')}</h1><p class="lede rv">{t('Monographs, essays and fiction in French; technical manuals in English; and the design-document standard used with clients. Each entry gives the discipline, the structure of the work and an abstract.', 'Monographies, essais et fiction en français ; manuels techniques en anglais ; et le standard de document de conception utilisé avec les clients. Chaque notice indique la discipline, la structure de l’ouvrage et un résumé.')}</p></section>
-<section class="block wrap" style="padding-top:10px" id="salon"><div class="sec-head"><span class="label rv"><b>{t('Read online', 'Lecture en ligne')}</b><span>{t('Free', 'Gratuit')}</span></span><div class="row rv"><h2>{t('Free to read online.', 'À lire gratuitement en ligne.')}</h2></div><p class="lede rv">{t('Each book is free for a set period: the full text, chapter by chapter, with optional background music generated in your browser. Reading is online only; download and printing are disabled.', 'Chaque livre est gratuit pendant une période donnée : le texte intégral, chapitre par chapitre, avec une musique de fond facultative générée dans le navigateur. La lecture se fait en ligne uniquement ; téléchargement et impression sont désactivés.')}</p></div>
-<div class="grid g3 rv">{"".join(salon_card(b) for b in C.BOOKS if b.get("free"))}</div></section>
-<section class="block wrap" style="padding-top:10px"><div class="sec-head"><span class="label rv"><b>{t('All titles', 'Tous les titres')}</b></span></div><div class="bookcase">{"".join(tome(b) for b in C.BOOKS)}</div></section>
-<section class="block wrap" style="padding-top:0"><div class="sec-head"><span class="label rv"><b>{t('Music', 'Musique')}</b></span><h2 class="rv">{t('Music for film.', 'Musique pour l’image.')}</h2></div><div class="bookcase">{tome(C.ALBUM, True)}</div></section>
-<section class="block wrap"><div class="card rv" style="padding:clamp(24px,4vw,40px)"><h2 style="font-size:clamp(26px,3vw,38px)">{t('Book production', 'Production de livres')}</h2><p class="lede">{t('Editing, layout, figures, cover, print-ready PDF and ebook, in French or English.', 'Édition, mise en page, figures, couverture, PDF prêt à imprimer et livre numérique, en français ou en anglais.')}</p><p class="cta-row"><a class="btn" href="/services#books">{t('See the service', 'Voir le service')} &rarr;</a></p></div></section>"""
-    return head("Books", "Books by William Foteping, several free to read online.", "/books", '<script src="/assets/live.js" defer></script>') + header("books") + body + footer()
+    body = f"""<section class="block wrap" style="padding-bottom:16px"><span class="label rv"><b>{t('Books', 'Livres')}</b><span>{len(C.BOOKS)} {t('titles', 'titres')}</span></span><h1 class="rv" style="margin:16px 0 14px">{t('Books.', 'Livres.')}</h1><p class="lede rv">{t('Essays, novels and technical books. Open a book to see what it is about, then read it online.', 'Essais, romans et livres techniques. Ouvrez un livre pour voir de quoi il parle, puis lisez-le en ligne.')}</p></section>
+<section class="block wrap" style="padding-top:12px"><div class="library">{"".join(book_tile(b) for b in C.BOOKS)}</div></section>
+<section class="block wrap" style="padding-top:0"><div class="sec-head"><span class="label rv"><b>{t('Music', 'Musique')}</b></span><h2 class="rv">{t('Music for film.', 'Musique pour l’image.')}</h2></div><div class="library">{album_tile(C.ALBUM)}</div></section>
+<section class="block wrap"><div class="card rv" style="padding:clamp(24px,4vw,40px)"><h2 style="font-size:clamp(26px,3vw,38px)">{t('Book production', 'Production de livres')}</h2><p class="lede">{t('Editing, layout, figures and cover for your book, in French or English.', 'Édition, mise en page, figures et couverture de votre livre, en français ou en anglais.')}</p><p class="cta-row"><a class="btn" href="/services#books">{t('See the service', 'Voir le service')} &rarr;</a></p></div></section>"""
+    return head("Books", "Books by William Foteping, most free to read online.", "/books", '<script src="/assets/live.js" defer></script>') + header("books") + body + footer()
 
 def page_gallery():
     motion = "".join(vcard(v) for v in C.MOTION)
@@ -476,6 +538,8 @@ def main():
     for i, p in enumerate(C.PROJECTS): write(f"portfolio/{p['slug']}.html", page_project(p, C.PROJECTS[i - 1], C.PROJECTS[(i + 1) % n]))
     for p in C.PROJECTS: write(f"guides/{p['slug']}.html", page_guide(p))
     write("books.html", page_books())
+    nb = len(C.BOOKS)
+    for i, b in enumerate(C.BOOKS): write(f"books/{b['slug']}.html", page_book(b, C.BOOKS[i - 1], C.BOOKS[(i + 1) % nb]))
     for b in SALON.load_books(): write(f"lire/{b['slug']}.html", SALON.page(b, t, head, header, footer, cover_art), strict=False)
     write("tiktok.html", page_tiktok())
     write("demo/e-xaf.html", open(os.path.join(here, "demo", "e-xaf.html"), encoding="utf-8").read(), strict=False)
@@ -486,7 +550,7 @@ def main():
     write("thanks.html", page_thanks())
     write("404.html", page_404())
     write("admin.html", page_admin())
-    pages = ["/", "/portfolio"] + [f"/portfolio/{p['slug']}" for p in C.PROJECTS] + [f"/guides/{p['slug']}" for p in C.PROJECTS] + ["/books"] + [f"/lire/{b['slug']}" for b in SALON.load_books()] + ["/tiktok", "/demo/e-xaf", "/demo/simulateur-placements", "/atelier-python"] + ["/services", "/contact"]
+    pages = ["/", "/portfolio"] + [f"/portfolio/{p['slug']}" for p in C.PROJECTS] + [f"/guides/{p['slug']}" for p in C.PROJECTS] + ["/books"] + [f"/books/{b['slug']}" for b in C.BOOKS] + [f"/lire/{b['slug']}" for b in SALON.load_books()] + ["/tiktok", "/demo/e-xaf", "/demo/simulateur-placements", "/atelier-python"] + ["/services", "/contact"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{C.SITE['url']}{u}</loc></url>" for u in pages) + "</urlset>")
     ai = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "CCBot", "anthropic-ai", "ClaudeBot", "Claude-Web", "Google-Extended", "PerplexityBot", "Bytespider", "Amazonbot", "Applebot-Extended", "meta-externalagent", "FacebookBot", "Diffbot", "ImagesiftBot", "Omgilibot", "cohere-ai", "YouBot", "Timpibot"]
     write("robots.txt", "".join(f"User-agent: {b}\nDisallow: /\n\n" for b in ai) + f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: {C.SITE['url']}/sitemap.xml\n")
