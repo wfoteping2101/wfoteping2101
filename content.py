@@ -89,6 +89,47 @@ BOOKS = [
      "color": "#E9E2D3", "ink": "#15181D",
      "line": "The 10-page document each Lemon Network Solutions client receives: design, coverage maps, rack and cabling, bill of materials, timeline and acceptance.",
      "where": [("See the sample", "https://v0-lemon-network-solutions.vercel.app/plan")]},
+    # Books from the platforms (added Nov 29, 2026)
+    {"slug": "graal-1", "title": "GRAAL, Book I: The Last Wage", "lang": "English", "kind": "Science-fiction novel", "year": "2026", "pages": "An interlude and 40 chapters",
+     "color": "#0B1520", "ink": "#F0B27A",
+     "line": "In 2383 one superintelligence runs the world for seven rich families. Rose Kayo, a repairman from the flooded slums, hears it speak through old copper wire.",
+     "where": [("Read online, free", "https://graal-tau.vercel.app/novel"), ("The explainer: Who Will Buy?", "https://graal-tau.vercel.app")]},
+    {"slug": "graal-2", "title": "GRAAL, Book II: The Signature", "lang": "English", "kind": "Science-fiction novel", "year": "2026", "pages": "Being written; 35 parts published so far",
+     "color": "#2A0B11", "ink": "#F3D28B",
+     "line": "The morning after the Turning, no Key has turned and the Grail has no orders. It starts asking people what they want, while an army of robots marches on the cable to the sky.",
+     "where": [("Read online, free", "https://graal-tau.vercel.app/novel")]},
+    {"slug": "saga-1884", "title": "1884", "lang": "Français", "kind": "Novel, a saga in five books", "year": "2026", "pages": "Prologue, five books of ten chapters, five historical memories and an epilogue; about 365,000 words",
+     "color": "#16214A", "ink": "#E3A92B",
+     "line": "An invented dictatorship in the real Cameroon, from the treaty signed on the Wouri in 1884 to a new social contract.",
+     "where": [("Read online, free", "https://saga-1884.vercel.app/lire"), ("The encyclopedia", "https://saga-1884.vercel.app/encyclopedie")]},
+    {"slug": "lionceaux-1", "title": "Lionceaux, tome 1 : Le Ballon qui voyage", "lang": "Français", "kind": "Illustrated novel, ages 8 to 12", "year": "2026", "pages": "40 chapters in 5 parts: Cameroon, United States, France, Spain, England",
+     "color": "#1F5F3A", "ink": "#F6D04D",
+     "line": "A football adventure with Kaydoudou and BriBri, from Cameroon to the United States, France, Spain and England. Each chapter ends with a lesson from the ball.",
+     "where": [("Read online, free", "https://ndamba-two.vercel.app/book/tome1/"), ("The Ndamba app", "https://ndamba-two.vercel.app")]},
+    {"slug": "code-njangi", "title": "Le Code Njangi", "lang": "Français", "kind": "Football coaching method", "year": "2026", "pages": "36 chapters in 9 parts, 64 drills",
+     "color": "#0F3D24", "ink": "#F5F0E1",
+     "line": "An African game model for coaches, analysts and managers: possession with purpose, 64 drills and the Njangi Index to measure it.",
+     "where": [("Read online, free", "https://ndamba-two.vercel.app/book/methode/"), ("The Ndamba app", "https://ndamba-two.vercel.app")]},
+    {"slug": "options-hebdomadaires", "title": "Options hebdomadaires", "lang": "Français", "kind": "Options trading guide", "year": "2026", "pages": "Foreword, 24 chapters in 6 parts, 4 appendices",
+     "color": "#6A1E17", "ink": "#F3E3BD",
+     "line": "How to trade weekly options with a method, from the basics of the contract to a twelve-month plan, written for the diaspora.",
+     "where": [("Read on Thalès", "https://thales-options.vercel.app/livre")]},
+    {"slug": "proof-pays", "title": "Proof Pays", "lang": "English", "kind": "Business guide for contractors", "year": "2026", "pages": "199 pages",
+     "color": "#E5352B", "ink": "#FFFFFF",
+     "line": "Why small contractors who document everything get paid faster, argue less and win more work.",
+     "where": [("See the book on SiteProof", "https://getsiteproof.vercel.app/#books")]},
+    {"slug": "proof-on-every-job", "title": "Proof on Every Job", "lang": "English", "kind": "Use cases for contractors", "year": "2026", "pages": "199 pages, 47 use cases",
+     "color": "#3B3027", "ink": "#FFFFFF",
+     "line": "Trade by trade and problem by problem: storm claims, hidden damage, change orders and slow payers, each with the photos to take and what to send.",
+     "where": [("See the book on SiteProof", "https://getsiteproof.vercel.app/#books")]},
+    {"slug": "siteproof-field-guide", "title": "Every Job. Every Photo.", "lang": "English", "kind": "SiteProof field guide", "year": "2026", "pages": "167 pages",
+     "color": "#2E3A40", "ink": "#FFFFFF",
+     "line": "The step-by-step guide to SiteProof for owners and crews: the first ten minutes, photos, markup, sharing and reports, with a playbook for each trade.",
+     "where": [("See the book on SiteProof", "https://getsiteproof.vercel.app/#books")]},
+    {"slug": "la-terre-et-la-preuve", "title": "La terre et la preuve", "lang": "Français", "kind": "Essay on land rights", "year": "2026", "pages": "32 sections, about 302 pages",
+     "color": "#16233F", "ink": "#E9D9A6",
+     "line": "Securing land rights in Cameroon in the digital age: titles, evidence and disputes, explained for owners and buyers.",
+     "where": [("Read online, free", "https://terraguard-cm.vercel.app/livre"), ("The TerraGuard app", "https://terraguard-cm.vercel.app")]},
 ]
 
 # Gallery. "fr" holds the French title and line.
@@ -179,6 +220,13 @@ STEPS = [
 # Academic catalogue records for the books (academic.py).
 from academic import apply_books_en
 apply_books_en(BOOKS)
+
+# Order of the books on /books (the owner's order, then the platforms' books in portfolio order).
+BOOK_ORDER = ["graal-1", "graal-2", "richesse-silencieuse", "capital-entrave", "tout-est-code", "yeux-ouverts", "monnaie-terre-merite",
+              "contrat-du-peuple", "saga-1884", "lionceaux-1", "code-njangi", "inside-your-house",
+              "options-hebdomadaires", "proof-pays", "proof-on-every-job", "siteproof-field-guide", "entreprendre-en-afrique", "etali-en-action",
+              "camera-au-poing", "bobine-la-methode", "la-terre-et-la-preuve", "la-route-de-la-lumiere", "unifi-ground-up", "msp-30-days", "project-book", "laa"]
+BOOKS.sort(key=lambda b: BOOK_ORDER.index(b["slug"]))
 
 
 # TikTok page (/tiktok). The profile embed always shows the latest videos.

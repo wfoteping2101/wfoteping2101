@@ -9,7 +9,7 @@ import salon as SALON
 READING = SALON.available()  # books whose table of contents is present; their text lives in the protected backend
 from covers import cover_svg
 from eng import ENG, LAYERS, COLS, NOTE
-from cards import CARDS
+from cards import CARDS, LEARN
 from logos import LOGOS
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dist")
@@ -98,7 +98,7 @@ def _lum(h):
 def tech_chip(k):
     name, col, path = LOGOS[k]
     dark = _lum(col) > 0.4  # light brand colours sit on a dark tile, dark ones on a white tile
-    return f'<li><span class="tl{" dk" if dark else ""}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="{col}" d="{path}"/></svg></span><span class="tn">{E(name)}</span></li>'
+    return f'<li><a href="{E(LEARN[k])}" target="_blank" rel="noopener" title="Learn {E(name, quote=True)}" aria-label="Learn {E(name, quote=True)} (opens in a new tab)"><span class="tl{" dk" if dark else ""}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="{col}" d="{path}"/></svg></span><span class="tn">{E(name)}</span></a></li>'
 
 def platform_card(p):
     s = p["slug"]; c = CARDS[s]

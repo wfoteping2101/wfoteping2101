@@ -1,0 +1,31 @@
+<svg class="cover" viewBox="0 0 400 600" role="img" aria-label="Couverture du livre Options hebdomadaires : comment faire de chaque vendredi un jour de paie, par William Foteping">
+ <defs>
+  <linearGradient id="cvbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d241c"/><stop offset="1" stop-color="#521410"/></linearGradient>
+  <pattern id="cvmeander" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 11 V1 H10 V8 H5 V4 H7 M12 11 V1 H22 V8 H17 V4 H19" fill="none" stroke="#c9a55a" stroke-width="1.1"/></pattern>
+ </defs>
+ <rect width="400" height="600" fill="url(#cvbg)"/>
+ <rect x="16" y="16" width="368" height="568" fill="none" stroke="#c9a55a" stroke-width="2"/>
+ <rect x="24" y="24" width="352" height="552" fill="none" stroke="#c9a55a" stroke-width=".8"/>
+ <rect x="24" y="24" width="352" height="12" fill="url(#cvmeander)"/>
+ <rect x="24" y="564" width="352" height="12" fill="url(#cvmeander)"/>
+ <text x="200" y="74" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="13" letter-spacing="6" fill="#d9bb72">THALÈS</text>
+ <text x="200" y="138" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="44" letter-spacing="3" fill="#f3e3bd">OPTIONS</text>
+ <text x="200" y="174" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="600" font-size="23" letter-spacing="4" fill="#f3e3bd">HEBDOMADAIRES</text>
+ <path d="M120 194 H280" stroke="#c9a55a" stroke-width="1"/>
+ <text x="200" y="222" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-style="italic" font-size="19" fill="#ecd9ad">Comment faire de chaque vendredi</text>
+ <text x="200" y="246" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-style="italic" font-size="19" fill="#ecd9ad">un jour de paie</text>
+ <g fill="none" stroke="#c9a55a" stroke-width="1.3" stroke-linejoin="round" transform="translate(200 400)">
+  <path d="M-110 -60 L0 -112 L110 -60 Z"/><path d="M-92 -66 L0 -102 L92 -66 Z" stroke-width=".7"/>
+  <circle cy="-78" r="9"/><path d="M-5 -78 H5 M0 -83 V-73" stroke-width=".7"/>
+  <path d="M-116 -56 H116 M-116 -34 H116 M-112 -50 H112"/>
+  <text y="-38" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="10" letter-spacing="5" fill="#d9bb72" stroke="none">IVNONI · MONETAE</text>
+  <path d="M-102 -28 V60 M-88 -28 V60 M-58 -28 V60 M-44 -28 V60 M-14 -28 V60 M0 -28 V60 M14 -28 V60 M44 -28 V60 M58 -28 V60 M88 -28 V60 M102 -28 V60"/>
+  <path d="M-80 -28 V60 M-66 -28 V60 M-36 -28 V60 M-22 -28 V60 M22 -28 V60 M36 -28 V60 M66 -28 V60 M80 -28 V60" stroke-width=".5"/>
+  <path d="M-118 60 H118 M-126 70 H126 M-134 80 H134"/>
+ </g>
+ <g fill="none" stroke="#c9a55a" stroke-width="1.1" transform="translate(200 512)">
+  <circle r="22"/><circle r="18.5" stroke-dasharray="0.01 3" stroke-linecap="round" stroke-width="1.8"/>
+  <path d="M-10 -6 H10 M0 -9 V10 M-8 10 H8 M-12 -6 L-15 2 M-12 -6 L-9 2 M12 -6 L9 2 M12 -6 L15 2 M-16 2 Q-12 6 -8 2 M8 2 Q12 6 16 2"/>
+ </g>
+ <text x="200" y="552" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="14" letter-spacing="5" fill="#f3e3bd">WILLIAM FOTEPING</text>
+</svg>

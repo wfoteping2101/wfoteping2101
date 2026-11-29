@@ -470,3 +470,9 @@ footer .seal-lg{display:block;width:72px;height:72px;border-radius:50%;margin:0 
 @media (max-width:640px){.bp-toc ol{columns:1}}
 .bp .cover .bk{display:none}
 .btile .cover{gap:6px}
+.techs li{padding:0}
+.techs li a{display:flex;align-items:center;gap:9px;width:100%;height:100%;padding:0 10px 0 6px;border-radius:9px;color:inherit;text-decoration:none;min-width:0;transition:background .15s ease}
+.techs li:has(a:hover){border-color:var(--cobalt)}
+.techs li a:hover{background:color-mix(in srgb,var(--cobalt) 7%,transparent)}
+.techs li a:hover .tn{color:var(--cobalt)}
+.cover.art:has(> .cover-custom)::after{display:none}
