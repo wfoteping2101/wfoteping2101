@@ -68,7 +68,7 @@ THEORA = {"slug": "theora-care", "n": "01", "title": "Theora Care", "year": "202
     "contact": [(("Theora Care", "Theora Care"), "https://theora-care.vercel.app"),
                 (("Interactive demo", "Démo interactive"), "https://theora-care.vercel.app/demo"),
                 (("Theora Atlas", "Theora Atlas"), "https://theora-care.vercel.app/atlas")],
-    "scenes": [(("Theora Care", "Theora Care"), ("Those who care deserve care", "Celles qui soignent méritent qu'on prenne soin d'elles"), ("The first view, and a phone that walks through the demo.", "La première vue, et un téléphone qui parcourt la démo."), "theora-care", [4, 4, 92, 40]),
+    "scenes": [(("Theora Care", "Theora Care"), ("Those who care deserve care", "Celles qui soignent méritent qu'on prenne soin d'elles"), ("The first view, and a phone that walks through the demo.", "La première vue, et un téléphone qui parcourt la démo."), "theora-care", [60, 9, 30, 50]),
                (("Step 1", "Étape 1"), ("Start the shift", "Commencer la garde"), ("Clock in, read the handover, see who needs you.", "Pointer, lire la relève, voir qui a besoin de vous."), "theora-today", [8, 40, 84, 22]),
                (("Step 2", "Étape 2"), ("Record what happened", "Consigner ce qui s'est passé"), ("Six honest outcomes and a short note.", "Six résultats honnêtes et une courte note."), "theora-record", [8, 50, 84, 35]),
                (("Step 3", "Étape 3"), ("Document the dose", "Documenter la prise"), ("Identity, rights and explicit confirmation.", "Identité, vérifications et confirmation explicite."), "theora-emar", [6, 22, 88, 30]),

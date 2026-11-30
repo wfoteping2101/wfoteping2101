@@ -498,12 +498,20 @@ def asset_version():
     return h.hexdigest()[:8]
 V = asset_version()
 
+_FV = {}
+def file_version(url):
+    """Content hash of one shot or motion file, so a replaced image is never served from a stale cache."""
+    if url not in _FV:
+        f = os.path.join(os.path.dirname(os.path.abspath(__file__)), url.lstrip("/"))
+        _FV[url] = hashlib.sha1(open(f, "rb").read()).hexdigest()[:8] if os.path.exists(f) else V
+    return _FV[url]
+
 def write(path, s, strict=True):
     for bad, name in (("—", "em dash"), ("–", "en dash")):
         assert not strict or bad not in s, f"{name} found in {path}"
     import re as _re
     s = _re.sub(r'(/assets/(?:style|salon|admin|pyide)\.css|/assets/(?:app|scenes|salon|guard|track|live|admin|pyide|flag)\.js)(?=["\'])', lambda m: m.group(1) + "?v=" + V, s)
-    s = _re.sub(r'(/assets/(?:shots|motion)/[\w.-]+\.(?:webp|png|jpg|mp4))(?=["\'&])', lambda m: m.group(1) + "?v=" + V, s)
+    s = _re.sub(r'(/assets/(?:shots|motion)/[\w.-]+\.(?:webp|png|jpg|mp4))(?=["\'&])', lambda m: m.group(1) + "?v=" + file_version(m.group(1)), s)
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
