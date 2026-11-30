@@ -1689,16 +1689,18 @@ PLATFORMS = [
 ]
 
 # ---------------------------------------------------------------------------
-# Order of the portfolio: Thalès first, then SiteProof, GRAAL, CYVAREN and Keystone; Uplink 06, Etali 07, Paradoxe Studio 08; the rest follow.
+# Order of the portfolio: Theora Care first, Lemon Network Solutions second, then Thalès, SiteProof, GRAAL, CYVAREN and Keystone; the rest follow.
 from plat_thales import THALES
 from plat_etali import ETALI
 from plat_paradoxe import PARADOXE
+from plat_theora import THEORA
 PLATFORMS.insert(0, THALES)
 PLATFORMS.append(ETALI)
 PLATFORMS.append(PARADOXE)
-ORDER = ["thales", "siteproof", "graal", "cyvaren", "keystone", "uplink", "etali", "paradoxe-studio", "ocd-live", "saga-1884", "cameroun-citoyen",
+PLATFORMS.append(THEORA)
+ORDER = ["theora-care", "lemon", "thales", "siteproof", "graal", "cyvaren", "keystone", "uplink", "etali", "paradoxe-studio", "ocd-live", "saga-1884", "cameroun-citoyen",
          "bobine", "rushes", "mosaic", "african-playhouse", "ndamba", "express-union-next", "terraguard-cm", "sebene",
-         "lemon-connect-cameroon", "cameroun-terre-republique", "lemon", "pocketwell", "racines-reseaux"]
+         "lemon-connect-cameroon", "cameroun-terre-republique", "pocketwell", "racines-reseaux"]
 _by = {p["slug"]: p for p in PLATFORMS}
 PLATFORMS[:] = [_by[s] for s in ORDER] + [p for p in PLATFORMS if p["slug"] not in ORDER]
 for _i, _p in enumerate(PLATFORMS, 1):

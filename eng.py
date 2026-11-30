@@ -47,6 +47,7 @@ from eng_b import EB
 from eng_c import EC
 from eng_etali import EE
 from eng_paradoxe import EP
+from eng_theora import ET
 
 
 def _fr(x):
@@ -60,7 +61,7 @@ def _fr(x):
     return x
 
 
-ENG = {k: _fr(v) for k, v in {**EA, **EB, **EC, **EE, **EP}.items()}
+ENG = {k: _fr(v) for k, v in {**EA, **EB, **EC, **EE, **EP, **ET}.items()}
 
 # Sanity checks run at build time.
 for _s, _e in ENG.items():

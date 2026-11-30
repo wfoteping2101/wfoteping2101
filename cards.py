@@ -31,6 +31,11 @@ CARDS = {
         "line": ("Takes you from help desk to network engineer with real tickets, labs and practice exams.",
                  "Mène du support informatique à l’ingénierie réseau avec de vrais tickets, des labos et des examens blancs."),
         "logos": ["react", "typescript", "postgresql", "stripe"]},
+    "theora-care": {
+        "tag": ("Care home platform", "Plateforme pour résidences d’accueil"),
+        "line": ("Lets caregivers record care at the bedside, managers review and families see only what is shared.",
+                 "Permet aux aides-soignantes de tout noter au chevet, aux responsables de vérifier et aux familles de ne voir que ce qui est partagé."),
+        "logos": ["nextdotjs", "react", "supabase", "vitest"]},
     "etali": {
         "tag": ("Small business tool", "Outil pour entrepreneurs"),
         "line": ("Helps people in Africa turn what they know how to do into a working business.",
