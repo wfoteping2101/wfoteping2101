@@ -1,6 +1,11 @@
 # Portfolio cards: one short tag, one plain sentence (the main point of the site) and four technology logos.
 # Every card shows the same amount of text, so the grid stays even. Keys of "logos" are in logos.py.
 CARDS = {
+    "mainstreet": {
+        "tag": ("Small business portal", "Portail pour petites entreprises"),
+        "line": ("One account with an assistant, an AI receptionist for the business line and invoicing.",
+                 "Un seul compte avec un assistant, une réceptionniste IA pour la ligne et la facturation."),
+        "logos": ["nextdotjs", "supabase", "claude", "stripe"]},
     "thales": {
         "tag": ("Trading school", "École de trading"),
         "line": ("A French course that teaches options trading, with practice on simulated money.",
