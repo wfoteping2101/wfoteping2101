@@ -6,6 +6,11 @@ CARDS = {
         "line": ("One account for a small business: answers to business questions, an AI receptionist for the phone line, invoicing and IT services.",
                  "Un seul compte pour une petite entreprise : des réponses aux questions de gestion, un assistant téléphonique intelligent, la facturation et l’informatique."),
         "logos": ["nextdotjs", "supabase", "claude", "stripe"]},
+    "tachi-law-firm": {
+        "tag": ("Law firm platform", "Plateforme pour cabinet d’avocats"),
+        "line": ("A law firm’s website, legal information chat, client portal and office workspace in one system.",
+                 "Le site, le chat d’information juridique, le portail client et l’espace de travail d’un cabinet d’avocats, en un seul système."),
+        "logos": ["nextdotjs", "postgresql", "claude", "stripe"]},
     "thales": {
         "tag": ("Trading school", "École de trading"),
         "line": ("A French course that teaches options trading, with practice on simulated money.",

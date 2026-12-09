@@ -1689,18 +1689,20 @@ PLATFORMS = [
 ]
 
 # ---------------------------------------------------------------------------
-# Order of the portfolio: Mainstreet first, Lemon Network Solutions second, Theora Care third, then Thalès, SiteProof, GRAAL, CYVAREN and Keystone; the rest follow.
+# Order of the portfolio: Mainstreet first, Lemon Network Solutions second, Theora Care third, then Thalès, SiteProof, GRAAL, the Tachi Law Firm (7), CYVAREN and Keystone; the rest follow.
 from plat_thales import THALES
 from plat_etali import ETALI
 from plat_paradoxe import PARADOXE
 from plat_theora import THEORA
 from plat_mainstreet import MAINSTREET
+from plat_tachi import TACHI
 PLATFORMS.insert(0, THALES)
 PLATFORMS.append(ETALI)
 PLATFORMS.append(PARADOXE)
 PLATFORMS.append(THEORA)
 PLATFORMS.append(MAINSTREET)
-ORDER = ["mainstreet", "lemon", "theora-care", "thales", "siteproof", "graal", "cyvaren", "keystone", "uplink", "etali", "paradoxe-studio", "ocd-live", "saga-1884", "cameroun-citoyen",
+PLATFORMS.append(TACHI)
+ORDER = ["mainstreet", "lemon", "theora-care", "thales", "siteproof", "graal", "tachi-law-firm", "cyvaren", "keystone", "uplink", "etali", "paradoxe-studio", "ocd-live", "saga-1884", "cameroun-citoyen",
          "bobine", "rushes", "mosaic", "african-playhouse", "ndamba", "express-union-next", "terraguard-cm", "sebene",
          "lemon-connect-cameroon", "cameroun-terre-republique", "pocketwell", "racines-reseaux"]
 _by = {p["slug"]: p for p in PLATFORMS}
