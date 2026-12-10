@@ -1698,6 +1698,7 @@ from plat_mainstreet import MAINSTREET
 from plat_tachi import TACHI
 from plat_road import ROAD
 from plat_careersignal import CAREER
+from plat_atlas import ATLAS
 PLATFORMS.insert(0, THALES)
 PLATFORMS.append(ETALI)
 PLATFORMS.append(PARADOXE)
@@ -1706,7 +1707,8 @@ PLATFORMS.append(MAINSTREET)
 PLATFORMS.append(TACHI)
 PLATFORMS.append(ROAD)
 PLATFORMS.append(CAREER)
-ORDER = ["mainstreet", "careersignal", "lemon", "theora-care", "road-to-congress", "thales", "siteproof", "graal", "tachi-law-firm", "cyvaren", "keystone", "uplink", "etali", "paradoxe-studio", "ocd-live", "saga-1884", "cameroun-citoyen",
+PLATFORMS.append(ATLAS)
+ORDER = ["network-atlas", "mainstreet", "careersignal", "lemon", "theora-care", "road-to-congress", "thales", "siteproof", "graal", "tachi-law-firm", "cyvaren", "keystone", "uplink", "etali", "paradoxe-studio", "ocd-live", "saga-1884", "cameroun-citoyen",
          "bobine", "rushes", "mosaic", "african-playhouse", "ndamba", "express-union-next", "terraguard-cm", "sebene",
          "lemon-connect-cameroon", "cameroun-terre-republique", "pocketwell", "racines-reseaux"]
 _by = {p["slug"]: p for p in PLATFORMS}

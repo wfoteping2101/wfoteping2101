@@ -1,6 +1,11 @@
 # Portfolio cards: one short tag, one plain sentence (the main point of the site) and four technology logos.
 # Every card shows the same amount of text, so the grid stays even. Keys of "logos" are in logos.py.
 CARDS = {
+    "network-atlas": {
+        "tag": ("Network engineering academy", "Académie d’ingénierie réseau"),
+        "line": ("Networking learned on one simulated network: lessons, live figures, labs and outages to fix.",
+                 "Le réseau appris sur un seul réseau simulé : leçons, figures animées, laboratoires et pannes."),
+        "logos": ["nextdotjs", "typescript", "supabase", "stripe"]},
     "mainstreet": {
         "tag": ("Small business platform", "Plateforme pour petites entreprises"),
         "line": ("One account for a small business: answers to business questions, an AI receptionist for the phone line, invoicing and IT services.",
