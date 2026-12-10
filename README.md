@@ -6,6 +6,8 @@ I lead network engineering for a 40+ site enterprise with more than 100 networks
 
 **CCNA** · **Microsoft Azure Administrator (AZ-104)** · **Network Security Administration Certificate** · **B.S. Computer Networks and Cybersecurity** · CCNP Enterprise (ENCOR) in progress
 
+**Live tools I built:** [Network Atlas](https://network-atlas-phi.vercel.app), my network engineering academy, and [CareerSignal](https://careersignal-xi.vercel.app), my career intelligence app.
+
 ## What I work on
 
 | Area | Day to day |
@@ -30,11 +32,12 @@ I lead network engineering for a 40+ site enterprise with more than 100 networks
 
 ## Platforms I have built
 
-The code for these is private. My [portfolio](https://william-foteping.vercel.app) has the ones that are live.
+The code for these is private. Network Atlas and CareerSignal are live at the links below, and my [portfolio](https://william-foteping.vercel.app) has the others that are live.
 
 | Platform | What it does |
 |---|---|
-| Network Atlas | Network engineering academy: CCNA, Meraki, UniFi and Meter paths, guided labs, incident scenarios and an in-browser lab sandbox modeled on EVE-NG and Cisco Modeling Labs. I am working through its whole lab catalogue myself. |
+| [Network Atlas](https://network-atlas-phi.vercel.app) | Network engineering academy: CCNA, Meraki, UniFi and Meter paths, guided labs, incident scenarios and an in-browser lab sandbox modeled on EVE-NG and Cisco Modeling Labs. I am working through its whole lab catalogue myself. |
+| [CareerSignal](https://careersignal-xi.vercel.app) | Career intelligence app I built for my own career planning: a vault of approved career evidence, job discovery from public company job boards with explainable match scores, a resume studio, an application pipeline, and an interview library of 516 reviewed network, security, voice and behavioral questions. Single-owner and private, so it opens on a sign-in page. |
 | NetAtlas | System of record for sites, racks, devices, ports and cabling, with port-to-port cable tracing, VLAN and IP management, and read-only Meraki and UniFi integrations |
 | Network Desk | Desktop and Android field app for troubleshooting Meraki and UniFi sites, with site maps and a field mode for work in ceilings and closets |
 | LEMON IT COMMAND | Bilingual IT care platform for small businesses: a Windows helper agent on each PC, read-only diagnostics by default, an assistant the owner can talk to |
