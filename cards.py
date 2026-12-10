@@ -6,6 +6,11 @@ CARDS = {
         "line": ("Networking learned on one simulated network: lessons, live figures, labs and outages to fix.",
                  "Le réseau appris sur un seul réseau simulé : leçons, figures animées, laboratoires et pannes."),
         "logos": ["nextdotjs", "typescript", "supabase", "stripe"]},
+    "netatlas": {
+        "tag": ("Network documentation", "Documentation réseau"),
+        "line": ("Every site, rack, port and cable in one model, with each connection traced from the switch port to the desk.",
+                 "Chaque site, baie, port et câble dans un seul modèle, chaque connexion suivie du port de commutateur jusqu’au poste."),
+        "logos": ["nextdotjs", "postgresql", "typescript", "vercel"]},
     "mainstreet": {
         "tag": ("Small business platform", "Plateforme pour petites entreprises"),
         "line": ("One account for a small business: answers to business questions, an AI receptionist for the phone line, invoicing and IT services.",

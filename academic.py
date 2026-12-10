@@ -17,10 +17,11 @@ from acad_tachi import TACHI_RECORD
 from acad_road import ROAD_RECORD
 from acad_careersignal import CAREER_RECORD
 from acad_atlas import ATLAS_RECORD
+from acad_netatlas import NETATLAS_RECORD
 from acad_paradoxe import E as PARADOXE_RECORD
 from acad_books import BOOKS as BOOK_RECORDS
 
-PLATFORM_RECORDS = {**T, **A, **B, **C, **ETALI_RECORD, **PARADOXE_RECORD, **THEORA_RECORD, **MAINSTREET_RECORD, **TACHI_RECORD, **ROAD_RECORD, **CAREER_RECORD, **ATLAS_RECORD}
+PLATFORM_RECORDS = {**T, **A, **B, **C, **ETALI_RECORD, **PARADOXE_RECORD, **THEORA_RECORD, **MAINSTREET_RECORD, **TACHI_RECORD, **ROAD_RECORD, **CAREER_RECORD, **ATLAS_RECORD, **NETATLAS_RECORD}
 
 NNBSP, NBSP = " ", " "
 
