@@ -1,111 +1,53 @@
+# William Foteping
 
-# 👋 Hi, I'm William Foteping
+Senior network engineer and solutions architect. I design, run and secure multi-site networks, and I teach other people how to do the same.
 
-## 🚀 DevOps Engineer | Network & Cloud Infrastructure Specialist | IT Consultant
+I lead network engineering for a 40+ site enterprise with more than 100 networks on Cisco Meraki and UniFi: firewalls, switching, Wi-Fi, WAN circuits, VPNs and enterprise voice. Most of my week goes to architecture, standards and incident work at the CLI. I also founded Lemon Network Solutions, a managed network practice for small businesses, and Uplink IT Academy, where I build labs and practice material for network certifications.
 
-With over 8 years of experience across IT infrastructure, cloud solutions, and cybersecurity, I help organizations architect resilient systems and streamline development using DevOps and automation practices.
+**CCNA** · **Microsoft Azure Administrator (AZ-104)** · **Network Security Administration Certificate** · **B.S. Computer Networks and Cybersecurity** · CCNP Enterprise (ENCOR) in progress
 
----
+## What I work on
 
-### 🔧 Core Skills & Tools
+| Area | Day to day |
+|---|---|
+| Routing and switching | VLAN design and 802.1Q trunking, STP/RSTP and loop protection, OSPF, BGP, static routing and WAN failover |
+| Wireless | Wi-Fi 7 rollouts, SSID and VLAN redesign, WPA2/WPA3 Enterprise, post-install wireless testing |
+| Network security | Segmentation for cameras, guest and vendor systems, firewall policy, IPsec site-to-site and client VPN, RADIUS/802.1X, CVE response |
+| Voice | Cisco CUCM, Avaya, Microsoft Teams Phone, UniFi Talk, Comcast Business VoiceEdge, SIP trunking and QoS for voice |
+| Operations | Incident command and root cause analysis, packet capture, documentation standards, lifecycle inventory |
+| Platforms | Cisco IOS and Catalyst, Meraki MX/MS/MR, Meter, UniFi, Fortinet FortiGate, Microsoft Azure, AWS |
 
-- **Cloud Platforms**: Azure (AZ-104), AWS, DigitalOcean  
-- **Containerization & Orchestration**: Docker, Kubernetes  
-- **Infrastructure as Code**: Terraform, Ansible, Bicep  
-- **CI/CD Pipelines**: GitHub Actions, Jenkins, GitLab CI  
-- **Monitoring & Logging**: Prometheus, Grafana, Datadog, ELK Stack  
-- **Security**: DevSecOps, Vanta, Snyk, SSL, IAM, SonarQube, Firewalls  
-- **Programming/Scripting**: Bash, Python, Java, TypeScript, Gradle  
-- **Version Control**: Git, GitHub, GitLab  
-- **Platform Engineering**: GitOps, Helm, Kustomize  
-  
+## Public repositories
 
----
+| Repository | What is inside |
+|---|---|
+| [network-engineer-roadmap](https://github.com/wfoteping2101/network-engineer-roadmap) | The roadmap I follow and teach, from fundamentals to CCNP Enterprise, network security and automation, with labs for every stage |
+| [network-engineering-labs](https://github.com/wfoteping2101/network-engineering-labs) | Cisco IOS labs with topology, full configs and verification: VLANs and trunking, STP protection, OSPF, HSRP, BGP dual-ISP failover, QoS for voice |
+| [network-security-labs](https://github.com/wfoteping2101/network-security-labs) | Segmentation and ACLs, 802.1X with RADIUS, IPsec IKEv2 site-to-site VPN, Layer 2 attack mitigation, device hardening, WPA3-Enterprise design |
+| [netops-toolkit](https://github.com/wfoteping2101/netops-toolkit) | Small Python tools I use in operations: VLAN and subnet planner, interface error audit, STP root check, config backup with diff |
+| [network-incident-playbooks](https://github.com/wfoteping2101/network-incident-playbooks) | Playbooks for the incidents that page people: loops and broadcast storms, DHCP failure, WAN loss, RADIUS/802.1X failure, VPN down, one-way audio |
+| [network-documentation-standard](https://github.com/wfoteping2101/network-documentation-standard) | The documentation format I use for every site: diagram conventions, site tables, IP plan, port map, escalation paths, incident report |
 
-### 📫 How to reach me
+## Platforms I have built
 
-wfoteping2101@outlook.com
+The code for these is private. My [portfolio](https://william-foteping.vercel.app) has the ones that are live.
 
-https://wfoteping2101.github.io/devops-resume/
+| Platform | What it does |
+|---|---|
+| Network Atlas | Network engineering academy: CCNA, Meraki, UniFi and Meter paths, guided labs, incident scenarios and an in-browser lab sandbox modeled on EVE-NG and Cisco Modeling Labs. I am working through its whole lab catalogue myself. |
+| NetAtlas | System of record for sites, racks, devices, ports and cabling, with port-to-port cable tracing, VLAN and IP management, and read-only Meraki and UniFi integrations |
+| Network Desk | Desktop and Android field app for troubleshooting Meraki and UniFi sites, with site maps and a field mode for work in ceilings and closets |
+| LEMON IT COMMAND | Bilingual IT care platform for small businesses: a Windows helper agent on each PC, read-only diagnostics by default, an assistant the owner can talk to |
+| CYVAREN | Application security and architecture review platform that I use to teach young developers how to secure what they build |
 
----
+## Current focus
 
-### 🧪 Labs & Projects Completed
+- CCNP Enterprise, starting with ENCOR
+- Finishing the Network Atlas lab catalogue across the CCNA, Meraki, UniFi and Meter tracks
+- Publishing the labs and playbooks here as I finish them
 
-- 🔹 **DevOps Projects**
-  - Deployed Java/Gradle app to GitHub using CI/CD pipeline  
-  - Dockerized applications and set up GitHub Actions for automation  
-  - Deployed Mastodon-based social platform "Village"  
-  - Monitored services using Prometheus and Grafana dashboards  
-  - Implemented GitOps workflows for consistent deployments  
-    
-- 🔹 **Security Projects**
-  - Reviewed network security posture for HQ & regional offices   
-  - Implemented POTS-to-VoIP migration plan for elevator/fire lines  
-  - Applied DevSecOps best practices in CI/CD pipelines
+## Contact
 
-- 🔹 **ERP & Web Projects**
-  - Built [Zuri-ERP]([https://zurilanding.com/]) for African small businesses  
-  - Designed Flutter-based digital wallet prototype  
-  - Customized video platform prototype inspired by Viddsee  
-  - Built simple landing pages for SME clients and bloggers
+Portfolio and books: [william-foteping.vercel.app](https://william-foteping.vercel.app) · LinkedIn: [linkedin.com/in/wfoteping](https://www.linkedin.com/in/wfoteping) · Email: wfoteping2101@gmail.com
 
-- 🔹 **Cloud Engineering**
-  - Azure Bicep and Terraform modules for IaaS and PaaS resources  
-  - Configured Platform SSO for macOS/Intune environments  
-  - Integrated Teams Calling system across multiple departments
-
----
-
-### 📊 GitHub Stats
-
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=wfoteping2101&show_icons=true&theme=default)
-
----
-
-### 🗺️ DevOps Roadmap
-
-I'm currently following the official [DevOps Roadmap](https://roadmap.sh/devops) and tracking my journey publicly here:  
-👉 [roadmap.sh/u/wfoteping](https://roadmap.sh/u/wfoteping)
-
-[![roadmap.sh](https://roadmap.sh/card/tall/67f1577d2fb824bbb5d83f05?variant=dark)](https://roadmap.sh)
----
-
-### 🧠 LeetCode Progress
-
-![LeetCode Stats](https://leetcard.jacoblin.cool/wfoteping2101?theme=dark&font=baloo)
-
----
-
-### 📜 Certifications
-
-- Microsoft Certified: Azure Administrator (AZ-104)  
-- Cisco Certified Network Associate (CCNA)  
-- DevOps Foundations  
-- Network Security Administration  
-- GitHub Advanced DevOps Track
-
-**🎯 In Progress:**
-- [AWS Certified DevOps Engineer – Professional](https://aws.amazon.com/certification/certified-devops-engineer-professional/)  
-- [Certified Kubernetes Administrator (CKA)](https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/)  
-- [Red Hat Certified System Administrator (RHCSA)](https://www.redhat.com/en/services/certification/rhcsa)
-
----
-
-### 🌍 Connect With Me
-
-- 💼 [LinkedIn](https://linkedin.com/in/williamfoteping)  
-- 🌐 [Zuri-ERP Website](https://zurilanding.com/)  
-- 🐦 [Twitter](https://twitter.com/foteping)
-
----
-
-### 🎯 What I'm Working on Now
-
-- 🚀 **Deploying Zuri-ERP**: Preparing the full public launch of Zuri-ERP in the coming months, including assistant onboarding, marketing strategy, and French landing page enhancements.
-- 📚 **Learning SaaS Development**: Exploring SaaS design and development by building tools inspired by:
-  - [DocDraft.ai](https://www.docdraft.ai/)
-  - [Kraaft.co](https://www.kraaft.co/)
-- 🧠 **DevOps Skill Building**: Expanding practical DevOps skills through project-based learning, roadmap tracking, and certification prep.
-  
-
+I work in English and French.
