@@ -6,6 +6,11 @@ CARDS = {
         "line": ("One account for a small business: answers to business questions, an AI receptionist for the phone line, invoicing and IT services.",
                  "Un seul compte pour une petite entreprise : des réponses aux questions de gestion, un assistant téléphonique intelligent, la facturation et l’informatique."),
         "logos": ["nextdotjs", "supabase", "claude", "stripe"]},
+    "careersignal": {
+        "tag": ("Career intelligence", "Pilotage de carrière"),
+        "line": ("A private job search workspace where every score and resume line traces back to evidence I approved.",
+                 "Un espace privé de recherche d’emploi où chaque score et chaque ligne de CV renvoient à une preuve que j’ai approuvée."),
+        "logos": ["nextdotjs", "postgresql", "claude", "vercel"]},
     "road-to-congress": {
         "tag": ("Civic education", "Éducation civique"),
         "line": ("A nonpartisan academy on Congress and citizenship, with explorers, labs, a simulator and a book in French.",
