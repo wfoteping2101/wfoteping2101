@@ -1,6 +1,11 @@
 # Portfolio cards: one short tag, one plain sentence (the main point of the site) and four technology logos.
 # Every card shows the same amount of text, so the grid stays even. Keys of "logos" are in logos.py.
 CARDS = {
+    "party-party-party": {
+        "tag": ("Platform for occasions", "Plateforme pour les occasions"),
+        "line": ("Thirty-nine small tools for invitations, photos, letters, gifts and family stories, with one private link per guest.",
+                 "Trente-neuf petits outils pour les invitations, les photos, les lettres, les cadeaux et les histoires de famille, avec un lien privé par invité."),
+        "logos": ["nextdotjs", "postgresql", "stripe", "vercel"]},
     "network-atlas": {
         "tag": ("Network engineering academy", "Académie d’ingénierie réseau"),
         "line": ("Networking learned on one simulated network: lessons, live figures, labs and outages to fix.",

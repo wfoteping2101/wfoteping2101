@@ -1689,7 +1689,7 @@ PLATFORMS = [
 ]
 
 # ---------------------------------------------------------------------------
-# Order of the portfolio: Mainstreet first, Lemon Network Solutions second, Theora Care third, The Road to Congress fourth, then Thalès, SiteProof, GRAAL, the Tachi Law Firm, CYVAREN and Keystone; the rest follow.
+# Order of the portfolio (Dec 23 2026): Party Party Party first, then Network Atlas, NetAtlas, CareerSignal, CYVAREN and Uplink. Earlier note: Mainstreet first, Lemon Network Solutions second, Theora Care third, The Road to Congress fourth, then Thalès, SiteProof, GRAAL, the Tachi Law Firm, CYVAREN and Keystone; the rest follow.
 from plat_thales import THALES
 from plat_etali import ETALI
 from plat_paradoxe import PARADOXE
@@ -1700,6 +1700,7 @@ from plat_road import ROAD
 from plat_careersignal import CAREER
 from plat_atlas import ATLAS
 from plat_netatlas import NETATLAS
+from plat_party import PARTY
 PLATFORMS.insert(0, THALES)
 PLATFORMS.append(ETALI)
 PLATFORMS.append(PARADOXE)
@@ -1710,7 +1711,8 @@ PLATFORMS.append(ROAD)
 PLATFORMS.append(CAREER)
 PLATFORMS.append(ATLAS)
 PLATFORMS.append(NETATLAS)
-ORDER = ["network-atlas", "netatlas", "careersignal", "cyvaren", "uplink", "mainstreet", "lemon", "theora-care", "road-to-congress", "thales", "siteproof", "graal", "tachi-law-firm", "keystone", "etali", "paradoxe-studio", "ocd-live", "saga-1884", "cameroun-citoyen",
+PLATFORMS.append(PARTY)
+ORDER = ["party-party-party", "network-atlas", "netatlas", "careersignal", "cyvaren", "uplink", "mainstreet", "lemon", "theora-care", "road-to-congress", "thales", "siteproof", "graal", "tachi-law-firm", "keystone", "etali", "paradoxe-studio", "ocd-live", "saga-1884", "cameroun-citoyen",
          "bobine", "rushes", "mosaic", "african-playhouse", "ndamba", "express-union-next", "terraguard-cm", "sebene",
          "lemon-connect-cameroon", "cameroun-terre-republique", "pocketwell", "racines-reseaux"]
 _by = {p["slug"]: p for p in PLATFORMS}
