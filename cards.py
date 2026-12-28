@@ -13,8 +13,8 @@ CARDS = {
         "logos": ["nextdotjs", "typescript", "supabase", "stripe"]},
     "la-cour": {
         "tag": ("Browser games", "Jeux dans le navigateur"),
-        "line": ("Twenty-five original 3D games on one shared engine, playable on a phone, a computer or with a controller.",
-                 "Vingt-cinq jeux 3D originaux sur un seul moteur commun, jouables sur téléphone, sur ordinateur ou à la manette."),
+        "line": ("Twenty-six original 3D games on one shared engine, playable on a phone, a computer or with a controller.",
+                 "Vingt-six jeux 3D originaux sur un seul moteur commun, jouables sur téléphone, sur ordinateur ou à la manette."),
         "logos": ["threedotjs", "javascript", "nodedotjs", "vercel"]},
     "netatlas": {
         "tag": ("Network documentation", "Documentation réseau"),
