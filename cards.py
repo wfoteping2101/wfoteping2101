@@ -11,6 +11,11 @@ CARDS = {
         "line": ("Networking learned on one simulated network: lessons, live figures, labs and outages to fix.",
                  "Le réseau appris sur un seul réseau simulé : leçons, figures animées, laboratoires et pannes."),
         "logos": ["nextdotjs", "typescript", "supabase", "stripe"]},
+    "la-cour": {
+        "tag": ("Browser games", "Jeux dans le navigateur"),
+        "line": ("Nineteen original 3D games on one shared engine, playable on a phone, a computer or with a controller.",
+                 "Dix-neuf jeux 3D originaux sur un seul moteur commun, jouables sur téléphone, sur ordinateur ou à la manette."),
+        "logos": ["threedotjs", "javascript", "nodedotjs", "vercel"]},
     "netatlas": {
         "tag": ("Network documentation", "Documentation réseau"),
         "line": ("Every site, rack, port and cable in one model, with each connection traced from the switch port to the desk.",
