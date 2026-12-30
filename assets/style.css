@@ -40,14 +40,14 @@ em,.it{font-style:italic;font-variation-settings:"opsz" 144}
 .brand{font-family:var(--serif);font-size:20px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .brand i{width:10px;height:10px;border-radius:50%;background:var(--cobalt);display:inline-block}
 .nav{display:flex;gap:4px;align-items:center}
-.nav a{padding:8px 11px;border-radius:999px;font-size:14px;color:var(--encre)}
+.nav a{padding:8px 11px;border-radius:999px;font-size:14px;color:var(--encre);white-space:nowrap}
 .nav a:hover{background:var(--craie-2)}
 .nav a[aria-current="page"]{background:var(--fusain);color:var(--craie)}
 .tools{display:flex;gap:6px;align-items:center}
 .pill{border:1px solid var(--ligne);background:transparent;color:var(--encre);border-radius:999px;padding:6px 10px;font:600 12px var(--mono);letter-spacing:.08em;cursor:pointer}
 .pill[aria-pressed="true"]{background:var(--fusain);color:var(--craie);border-color:var(--fusain)}
 .burger{display:none;border:1px solid var(--ligne);background:transparent;border-radius:999px;width:40px;height:40px;cursor:pointer;color:var(--fusain)}
-@media (max-width:860px){.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--craie);border-bottom:1px solid var(--ligne);flex-direction:column;align-items:stretch;padding:10px var(--gutter) 16px}.nav.open{display:flex}.nav a{padding:12px 10px;font-size:17px;border-radius:10px}.burger{display:inline-flex;align-items:center;justify-content:center}}
+@media (max-width:1080px){.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--craie);border-bottom:1px solid var(--ligne);flex-direction:column;align-items:stretch;padding:10px var(--gutter) 16px}.nav.open{display:flex}.nav a{padding:12px 10px;font-size:17px;border-radius:10px}.burger{display:inline-flex;align-items:center;justify-content:center}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font:600 14px var(--sans);border:1px solid var(--fusain);background:var(--fusain);color:var(--craie);cursor:pointer;transition:transform .2s var(--ease),background .2s}

@@ -5,6 +5,7 @@ import content as C
 from guides import GUIDES
 import fr as FR
 import salon as SALON
+import finished as FINISHED
 
 READING = SALON.available()  # books whose table of contents is present; their text lives in the protected backend
 from covers import cover_svg
@@ -53,7 +54,7 @@ def cover_art(seed, color, ink):
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">'
 
-NAV = [("/", "Home", "Accueil", "home"), ("/portfolio", "Portfolio", "Portfolio", "portfolio"), ("/books", "Books", "Livres", "books"), ("/tiktok", "TikTok", "TikTok", "tiktok"), ("/services", "Services", "Services", "services"), ("/contact", "Contact", "Contact", "contact")]
+NAV = [("/", "Home", "Accueil", "home"), ("/portfolio", "Portfolio", "Portfolio", "portfolio"), ("/finished-work", "Finished Work", "Travail fini", "finished"), ("/books", "Books", "Livres", "books"), ("/tiktok", "TikTok", "TikTok", "tiktok"), ("/services", "Services", "Services", "services"), ("/contact", "Contact", "Contact", "contact")]
 
 def head(title, desc, path, extra=""):
     full = f"{title} | {C.SITE['name']}" if title else C.SITE["name"]
@@ -76,7 +77,7 @@ def footer():
     work = "".join(f'<a href="/portfolio/{p["slug"]}">{E(p["title"])}</a>' for p in C.PROJECTS[:6]) + f'<a href="/portfolio">{t("All platforms", "Toutes les plateformes")}</a>'
     return f"""</main><footer><div class="wrap"><div><img class="seal-lg" src="/assets/brand/medal-192.png" alt="" width="72" height="72" loading="lazy"><div class="tag">{E(C.SITE['name'])}</div><p>{t('Network engineering, software platforms, books and video.', 'Réseaux, plateformes logicielles, livres et vidéo.')}</p><p>{t('Maryland, United States. French and English.', 'Maryland, États-Unis. Français et anglais.')}</p><p><a href="mailto:{E(C.SITE['email'])}">{E(C.SITE['email'])}</a></p></div>
 <div><h4>Portfolio</h4>{work}</div>
-<div><h4>{t('Site', 'Site')}</h4><a href="/books">{t('Books', 'Livres')}</a><a href="/tiktok">TikTok</a><a href="/services">Services</a><a href="/contact">Contact</a><p style="margin-top:14px">&copy; {y} {E(C.SITE['name'])}</p><p class="privacy-note">{t('Anonymous visit statistics. No cookies, no ads.', 'Statistiques de visite anonymes. Pas de cookies, pas de publicité.')}</p></div></div></footer>
+<div><h4>{t('Site', 'Site')}</h4><a href="/finished-work">{t('Finished Work', 'Travail fini')}</a><a href="/books">{t('Books', 'Livres')}</a><a href="/tiktok">TikTok</a><a href="/services">Services</a><a href="/contact">Contact</a><p style="margin-top:14px">&copy; {y} {E(C.SITE['name'])}</p><p class="privacy-note">{t('Anonymous visit statistics. No cookies, no ads.', 'Statistiques de visite anonymes. Pas de cookies, pas de publicité.')}</p></div></div></footer>
 <script src="/assets/app.js" defer></script></body></html>"""
 
 def plabel(p):
@@ -545,6 +546,7 @@ def main():
     n = len(C.PROJECTS)
     for i, p in enumerate(C.PROJECTS): write(f"portfolio/{p['slug']}.html", page_project(p, C.PROJECTS[i - 1], C.PROJECTS[(i + 1) % n]))
     for p in C.PROJECTS: write(f"guides/{p['slug']}.html", page_guide(p))
+    write("finished-work.html", FINISHED.page(typo, head, header, footer, C.SITE['email']))
     write("books.html", page_books())
     nb = len(C.BOOKS)
     for i, b in enumerate(C.BOOKS): write(f"books/{b['slug']}.html", page_book(b, C.BOOKS[i - 1], C.BOOKS[(i + 1) % nb]))
@@ -558,7 +560,7 @@ def main():
     write("thanks.html", page_thanks())
     write("404.html", page_404())
     write("admin.html", page_admin())
-    pages = ["/", "/portfolio"] + [f"/portfolio/{p['slug']}" for p in C.PROJECTS] + [f"/guides/{p['slug']}" for p in C.PROJECTS] + ["/books"] + [f"/books/{b['slug']}" for b in C.BOOKS] + [f"/lire/{b['slug']}" for b in SALON.load_books()] + ["/tiktok", "/demo/e-xaf", "/demo/simulateur-placements", "/atelier-python"] + ["/services", "/contact"]
+    pages = ["/", "/portfolio"] + [f"/portfolio/{p['slug']}" for p in C.PROJECTS] + [f"/guides/{p['slug']}" for p in C.PROJECTS] + ["/finished-work", "/books"] + [f"/books/{b['slug']}" for b in C.BOOKS] + [f"/lire/{b['slug']}" for b in SALON.load_books()] + ["/tiktok", "/demo/e-xaf", "/demo/simulateur-placements", "/atelier-python"] + ["/services", "/contact"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{C.SITE['url']}{u}</loc></url>" for u in pages) + "</urlset>")
     ai = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "CCBot", "anthropic-ai", "ClaudeBot", "Claude-Web", "Google-Extended", "PerplexityBot", "Bytespider", "Amazonbot", "Applebot-Extended", "meta-externalagent", "FacebookBot", "Diffbot", "ImagesiftBot", "Omgilibot", "cohere-ai", "YouBot", "Timpibot"]
     write("robots.txt", "".join(f"User-agent: {b}\nDisallow: /\n\n" for b in ai) + f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: {C.SITE['url']}/sitemap.xml\n")
