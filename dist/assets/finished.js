@@ -1,41 +1,24 @@
-/* Finished Work: start buttons that open a filled-in email, the drawn lines, and the typed card. Runs before app.js, which sets the language. */
+/* Finished Work: the links to each point, the drawn lines, and the typed card. Runs before app.js, which sets the language. */
 (function () {
   const root = document.documentElement, $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
-  /* put together only when a visitor presses a link */
-  const to = () => atob(['bW9jLmtvb2x0dW9AMT', 'AxMmduaXBldG9mdw=='].join('')).split('').reverse().join('');
-  const MAIL = {
-    en: {
-      hello: ['A message from your website', 'Hello William,\n\n'],
-      job: ['One job for the job file', 'Hello William,\n\nTrade and town:\nThe job:\nWhere the photos are now:\nWhen I need the report:\n'],
-      event: ['An event for the guest desk', 'Hello William,\n\nThe event and the date:\nThe place:\nAbout how many guests:\nEnglish, French or both:\n'],
-      house: ['A house for the house file', 'Hello William,\n\nThe town and the year the house was built:\nLiving in it, selling it or renting it:\nGood days for a visit:\n']
-    },
-    fr: {
-      hello: ['Un message depuis votre site', 'Bonjour William,\n\n'],
-      job: ['Un chantier pour le dossier de chantier', 'Bonjour William,\n\nMétier et ville :\nLe chantier :\nOù sont les photos aujourd’hui :\nPour quand je veux le rapport :\n'],
-      event: ['Une fête pour le bureau des invités', 'Bonjour William,\n\nLa fête et la date :\nLe lieu :\nNombre d’invités environ :\nFrançais, anglais ou les deux :\n'],
-      house: ['Une maison pour le dossier de la maison', 'Bonjour William,\n\nLa ville et l’année de construction :\nJ’y habite, je la vends ou je la loue :\nJours possibles pour une visite :\n']
-    }
-  };
   let lang = 'en', on = !matchMedia('(prefers-reduced-motion: reduce)').matches, typed = false, seen = false;
   try { const k = localStorage.getItem('motion'); if (k) on = k === 'on'; } catch (e) {}
-  const said = $('#said'), say = $('#say');
+  const say = $('#say'), motion = $('#motion');
 
-  let last = 'hello';
-  $$('[data-mail]').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    last = a.dataset.mail;
-    said.hidden = false;
-    if (!a.closest('#contact')) $('#contact').scrollIntoView();
-    const m = MAIL[lang][last];
-    location.href = 'mailto:' + to() + '?subject=' + encodeURIComponent(m[0]) + '&body=' + encodeURIComponent(m[1]);
-  }));
-  /* for visitors who read their mail in a browser and have no email app */
-  const WEB = { gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=', outlook: 'https://outlook.live.com/mail/0/deeplink/compose?to=' };
-  $$('[data-web]').forEach(b => b.addEventListener('click', () => {
-    const m = MAIL[lang][last], g = b.dataset.web === 'gmail';
-    window.open(WEB[b.dataset.web] + encodeURIComponent(to()) + (g ? '&su=' : '&subject=') + encodeURIComponent(m[0]) + '&body=' + encodeURIComponent(m[1]), '_blank', 'noopener');
-  }));
+  /* one point at a time: each link shows its own part and keeps its address in the bar */
+  const tabs = $$('.f-tabs a'), panes = $$('.f-pane');
+  function show(id, jump) {
+    if (!panes.some(p => p.id === id)) return;
+    tabs.forEach(a => { const y = a.hash === '#' + id; a.setAttribute('aria-selected', y); a.tabIndex = y ? 0 : -1; });
+    panes.forEach(p => p.classList.toggle('on', p.id === id));
+    if (jump) $('.f-tabs').scrollIntoView();
+  }
+  tabs.forEach((a, i) => {
+    a.addEventListener('click', e => { e.preventDefault(); show(a.hash.slice(1)); try { history.replaceState(null, '', a.hash); } catch (x) {} });
+    a.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click(); } });
+  });
+  if (location.hash.length > 1) show(location.hash.slice(1), true);
+  addEventListener('hashchange', () => show(location.hash.slice(1), true));
 
   /* typed card: letters are split after each language change, and shown at once when they were already typed */
   const chars = () => $$('#say .c');
@@ -67,8 +50,8 @@
     split();
   });
 
-  const set = () => { root.classList.toggle('fw-anim', on); root.classList.toggle('fw-still', !on); $('#motion').setAttribute('aria-pressed', on); if (!on) showAll(); };
-  $('#motion').addEventListener('click', () => { on = !on; set(); try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch (e) {} });
+  const set = () => { root.classList.toggle('fw-anim', on); root.classList.toggle('fw-still', !on); if (motion) motion.setAttribute('aria-pressed', on); if (!on) showAll(); };
+  if (motion) motion.addEventListener('click', () => { on = !on; set(); try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch (e) {} });
   if (on && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;

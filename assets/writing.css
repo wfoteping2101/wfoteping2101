@@ -1,0 +1,62 @@
+/* Writing: journals on a shelf, and the page they open on. */
+html[lang="fr"] .art-en,html:not([lang="fr"]) .art-fr{display:none}
+.wr{padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(48px,8vw,110px)}
+.wr h1{margin:0 0 clamp(26px,4vw,52px)}
+.jr{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.jr + .jr{margin-top:clamp(56px,8vw,110px)}
+
+/* the journal itself: a cloth spine, a photograph, a paper label, and the first page under the cover */
+.jr-book{position:relative;display:block;aspect-ratio:3/4;color:#1B1A17;text-decoration:none;perspective:1800px}
+.jr-book::before{content:"";position:absolute;inset:7px -7px -7px 6px;border-radius:3px 10px 10px 3px;background:repeating-linear-gradient(90deg,#EFE7D8 0 2px,#D9CFBC 2px 3px);box-shadow:0 30px 60px -18px rgba(27,26,23,.45)}
+.jr-page{position:absolute;inset:0;border-radius:3px 10px 10px 3px;background:#FBF6EC;padding:13% 11% 8% 15%;overflow:hidden;font:300 clamp(15px,1.35vw,18px)/1.6 var(--serif)}
+.jr-page b{display:block;font:400 clamp(21px,2vw,27px)/1.15 var(--serif);margin-bottom:.8em}
+.jr-cover{position:absolute;inset:0;display:block;border-radius:3px 10px 10px 3px;overflow:hidden;background:#2B2925;transform-origin:left center;transition:transform .3s var(--ease);backface-visibility:hidden}
+.jr-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.jr-cover::before{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:9%;background:linear-gradient(90deg,#101f63,#1C3FBF 45%,#17349f 88%,#0c1a55)}
+.jr-cover::after{content:"";position:absolute;z-index:2;inset:0 auto 0 9%;width:12px;background:linear-gradient(90deg,rgba(0,0,0,.42),transparent)}
+.jr-label{position:absolute;z-index:3;left:17%;right:8%;bottom:7%;display:grid;gap:12px;padding:20px 22px 18px;background:#FBF6EC;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.jr-label strong{font:400 clamp(27px,2.7vw,37px)/1.06 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.jr-n,.jr-by{font:500 12px/1.4 var(--mono);letter-spacing:.04em}
+.jr-n{color:#1C3FBF}
+.jr-by{border-top:1px solid #CFC4AE;padding-top:10px}
+@media(hover:hover){.jr-book:hover .jr-cover{transform:rotateY(-14deg)}}
+.jr.opening .jr-cover{transform:rotateY(-168deg);transition:transform .75s cubic-bezier(.45,.05,.3,1)}
+.jr-text h2{font-size:clamp(32px,4.2vw,56px);line-height:1.06;margin:0 0 18px}
+.jr-text h2 a{color:inherit;text-decoration:none}
+.jr-date{font:500 13px/1.4 var(--mono);color:var(--gris);margin:0 0 14px}
+.jr-stand{font:300 clamp(20px,1.9vw,25px)/1.42 var(--serif);color:var(--encre);margin:0 0 26px;max-width:32em}
+.jr-min{color:var(--gris);font-size:15px;align-self:center}
+
+/* the open journal */
+.wr-sheet{position:relative;z-index:1;max-width:1120px;margin:clamp(0px,3vw,44px) auto clamp(40px,7vw,90px);background:var(--blanc);border:1px solid var(--ligne);padding:clamp(24px,5vw,72px) clamp(20px,6vw,88px) clamp(36px,6vw,80px)}
+.wr-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(24px,5vw,64px);align-items:end;padding-bottom:clamp(26px,4vw,48px);border-bottom:1px solid var(--ligne)}
+.wr-back{display:inline-block;padding:10px 0;font-weight:600;text-decoration:none}
+.wr-head h1{font-size:clamp(42px,6.4vw,82px);line-height:1;margin:clamp(14px,3vw,34px) 0 20px;text-wrap:balance}
+.wr-stand{font:italic 300 clamp(20px,2.1vw,27px)/1.4 var(--serif);color:var(--encre);margin:0 0 20px}
+.wr-by{font-size:15px;color:var(--gris);margin:0 0 22px}
+.wr-head figure{margin:0;aspect-ratio:4/5;overflow:hidden}
+.wr-head img{display:block;width:100%;height:100%;object-fit:cover}
+.wr-lang{display:inline-flex;border:1px solid var(--fusain);border-radius:999px;overflow:hidden}
+.wr-lang button{min-height:46px;padding:8px 22px;border:0;background:transparent;color:var(--fusain);font:600 15px/1 var(--sans);cursor:pointer}
+.wr-lang button[aria-pressed="true"]{background:var(--fusain);color:var(--craie)}
+.wr-text{max-width:37em;margin:clamp(30px,5vw,60px) auto 0;font:300 clamp(19px,1.5vw,21px)/1.72 var(--serif);color:var(--fusain);font-variation-settings:"opsz" 20;text-wrap:pretty}
+.wr-text p{margin:0 0 1.15em}
+.wr-text p:first-child::first-letter{font-size:3.4em;float:left;line-height:.82;padding:7px 11px 0 0;color:var(--cobalt);font-weight:400}
+.wr-text p:last-child{margin-bottom:0}
+.wr-text a,.wr-src a{color:var(--cobalt);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;overflow-wrap:anywhere}
+.wr-src{max-width:43em;margin:clamp(40px,6vw,72px) auto 0;padding-top:24px;border-top:1px solid var(--ligne)}
+.wr-src h2{font-size:24px;margin:0 0 12px}
+.wr-src ul{margin:0;padding:0;list-style:none}
+.wr-src li{padding:11px 0;font-size:16px;line-height:1.5;border-bottom:1px solid var(--ligne)}
+.wr-src li:last-child{border-bottom:0}
+.wr-end{max-width:43em;margin:clamp(24px,4vw,44px) auto 0;padding:0;border:0;background:none;display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){
+.jr{grid-template-columns:minmax(0,1fr);gap:34px}
+.jr-book{width:min(100% - 8px,430px)}
+.jr-text h2{display:none}
+.jr-label strong{font-size:clamp(27px,8.4vw,37px)}
+.wr-sheet{border-width:0 0 1px}
+.wr-head{grid-template-columns:minmax(0,1fr)}
+.wr-head figure{aspect-ratio:4/3}
+}
+@media(prefers-reduced-motion:reduce){.jr-cover,.jr.opening .jr-cover{transition:none}.jr-book:hover .jr-cover{transform:none}}

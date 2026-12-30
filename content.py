@@ -7,7 +7,6 @@ SITE = {
     "tagline_en": "Senior network administrator in cloud and infrastructure. I also build software platforms, write books in French and English, and make the videos that present them.",
     "tagline_fr": "Administrateur réseau senior, cloud et infrastructure. Je construis aussi des plateformes logicielles, j'écris des livres en français et en anglais, et je réalise les vidéos qui les présentent.",
     "location": "Maryland, United States",
-    "email": "support@lemonshops.app",
     "url": "https://william-foteping.vercel.app",
     "description": "William Foteping: network engineer, software platforms, books, motion design and services.",
     "consult_price": 150,

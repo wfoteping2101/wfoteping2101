@@ -6,6 +6,7 @@ from guides import GUIDES
 import fr as FR
 import salon as SALON
 import finished as FINISHED
+import writing as WRITING
 
 READING = SALON.available()  # books whose table of contents is present; their text lives in the protected backend
 from covers import cover_svg
@@ -54,7 +55,7 @@ def cover_art(seed, color, ink):
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">'
 
-NAV = [("/", "Home", "Accueil", "home"), ("/portfolio", "Portfolio", "Portfolio", "portfolio"), ("/finished-work", "Finished Work", "Travail fini", "finished"), ("/books", "Books", "Livres", "books"), ("/tiktok", "TikTok", "TikTok", "tiktok"), ("/services", "Services", "Services", "services"), ("/contact", "Contact", "Contact", "contact")]
+NAV = [("/", "Home", "Accueil", "home"), ("/portfolio", "Portfolio", "Portfolio", "portfolio"), ("/finished-work", "Finished Work", "Travail fini", "finished"), ("/writing", "Writing", "Écrits", "writing"), ("/books", "Books", "Livres", "books"), ("/tiktok", "TikTok", "TikTok", "tiktok"), ("/services", "Services", "Services", "services"), ("/contact", "Contact", "Contact", "contact")]
 
 def head(title, desc, path, extra=""):
     full = f"{title} | {C.SITE['name']}" if title else C.SITE["name"]
@@ -64,7 +65,7 @@ def head(title, desc, path, extra=""):
 <meta property="og:title" content="{E(full, quote=True)}"><meta property="og:description" content="{E(desc, quote=True)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{C.SITE['url']}/assets/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/assets/brand/favicon-64.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><meta name="theme-color" content="#F6F2EA"><meta name="robots" content="noai, noimageai">
 <script src="/assets/guard.js" defer></script><script src="/assets/track.js" defer></script>
-{FONTS}<link rel="stylesheet" href="/assets/style.css">{extra}</head><body data-email="{E(C.SITE['email'], quote=True)}"><div class="sky" aria-hidden="true"><i class="sky-a"></i><i class="sky-b"></i></div><a class="skip" href="#main">Skip to content</a>"""
+{FONTS}<link rel="stylesheet" href="/assets/style.css">{extra}</head><body><div class="sky" aria-hidden="true"><i class="sky-a"></i><i class="sky-b"></i></div><a class="skip" href="#main">Skip to content</a>"""
 
 def header(active):
     links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t(en, fr)}</a>' for h, en, fr, k in NAV)
@@ -72,13 +73,17 @@ def header(active):
 <nav class="nav" id="nav" aria-label="Main">{links}</nav>
 <div class="tools"><button class="pill lang" data-lang="en" aria-pressed="true">EN</button><button class="pill lang" data-lang="fr" aria-pressed="false">FR</button><button class="pill theme" aria-label="Toggle theme">DARK</button><button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button></div></div></header><main id="main">"""
 
+def write_link(subject=""):
+    """Opens a message to William. The address is only put together in assets/write.js, on a click."""
+    return f'<a href="/contact" data-mail="{E("re:" + subject if subject else "hello", quote=True)}">{t("Write to me", "Écrivez-moi")}</a>'
+
 def footer():
     y = datetime.date.today().year
     work = "".join(f'<a href="/portfolio/{p["slug"]}">{E(p["title"])}</a>' for p in C.PROJECTS[:6]) + f'<a href="/portfolio">{t("All platforms", "Toutes les plateformes")}</a>'
-    return f"""</main><footer><div class="wrap"><div><img class="seal-lg" src="/assets/brand/medal-192.png" alt="" width="72" height="72" loading="lazy"><div class="tag">{E(C.SITE['name'])}</div><p>{t('Network engineering, software platforms, books and video.', 'Réseaux, plateformes logicielles, livres et vidéo.')}</p><p>{t('Maryland, United States. French and English.', 'Maryland, États-Unis. Français et anglais.')}</p><p><a href="mailto:{E(C.SITE['email'])}">{E(C.SITE['email'])}</a></p></div>
+    return f"""</main><footer><div class="wrap"><div><img class="seal-lg" src="/assets/brand/medal-192.png" alt="" width="72" height="72" loading="lazy"><div class="tag">{E(C.SITE['name'])}</div><p>{t('Network engineering, software platforms, books and video.', 'Réseaux, plateformes logicielles, livres et vidéo.')}</p><p>{t('Maryland, United States. French and English.', 'Maryland, États-Unis. Français et anglais.')}</p><p>{write_link()}</p></div>
 <div><h4>Portfolio</h4>{work}</div>
-<div><h4>{t('Site', 'Site')}</h4><a href="/finished-work">{t('Finished Work', 'Travail fini')}</a><a href="/books">{t('Books', 'Livres')}</a><a href="/tiktok">TikTok</a><a href="/services">Services</a><a href="/contact">Contact</a><p style="margin-top:14px">&copy; {y} {E(C.SITE['name'])}</p><p class="privacy-note">{t('Anonymous visit statistics. No cookies, no ads.', 'Statistiques de visite anonymes. Pas de cookies, pas de publicité.')}</p></div></div></footer>
-<script src="/assets/app.js" defer></script></body></html>"""
+<div><h4>{t('Site', 'Site')}</h4><a href="/finished-work">{t('Finished Work', 'Travail fini')}</a><a href="/writing">{t('Writing', 'Écrits')}</a><a href="/books">{t('Books', 'Livres')}</a><a href="/tiktok">TikTok</a><a href="/services">Services</a><a href="/contact">Contact</a><p style="margin-top:14px">&copy; {y} {E(C.SITE['name'])}</p><p class="privacy-note">{t('Anonymous visit statistics. No cookies, no ads.', 'Statistiques de visite anonymes. Pas de cookies, pas de publicité.')}</p></div></div></footer>
+<script src="/assets/write.js" defer></script><script src="/assets/app.js" defer></script></body></html>"""
 
 def plabel(p):
     return f'<span class="label"><b>N° {E(p["n"])}</b><span>{tf(p["kind"], frp(p["slug"]), "kind")}</span><span>{E(p["year"])}</span></span>'
@@ -239,7 +244,7 @@ def page_project(p, prev, nxt):
     f = frp(p["slug"])
     secs = "".join(f'<div class="chapter rv"><span class="ch">{str(i + 1).zfill(2)}</span><div><h3>{tf(h, f, "sections", i, 0)}</h3><p>{tf(x, f, "sections", i, 1)}</p></div></div>' for i, (h, x) in enumerate(p["sections"]))
     facts = "".join(f'<div><span>{tf(k, f, "facts", i, 0)}</span><span>{tf(v, f, "facts", i, 1)}</span></div>' for i, (k, v) in enumerate(p["facts"]))
-    visit = f'<a class="btn" href="{E(p["url"])}" target="_blank" rel="noopener">{t("Visit the site", "Voir le site")} &#8599;</a>' if p["url"] else f'<span class="notice">{t("Private. Walkthrough on request at", "Privé. Démonstration sur demande à")} {E(C.SITE["email"])}.</span>'
+    visit = f'<a class="btn" href="{E(p["url"])}" target="_blank" rel="noopener">{t("Visit the site", "Voir le site")} &#8599;</a>' if p["url"] else f'<span class="notice">{t("Private. Walkthrough on request.", "Privé. Démonstration sur demande.")} {write_link(p["title"])}</span>'
     m = len(p["sections"]) + 1
     body = f"""<section class="block wrap"><div class="open">
 <aside><span class="label" style="margin-bottom:10px"><b>{t('Technical record', 'Fiche technique')}</b></span><div class="facts" style="border-top:6px solid {p['color']};padding-top:6px;margin-top:0">{facts}<div><span>{t('Technology', 'Technologies')}</span><span>{E(p['stack'])}</span></div><div><span>{t('Status', 'Statut')}</span><span>{tf(p['status'], f, 'status')}</span></div>{f'<div><span>{t("Link", "Lien")}</span><span><a href="{E(p["url"])}" target="_blank" rel="noopener">{tf(p["link_label"], f, "link_label")}</a></span></div>' if p["url"] else ''}</div></aside>
@@ -368,7 +373,7 @@ def page_services():
 <div class="f2"><div class="fr"><label for="tz">{t('Time zone', 'Fuseau horaire')}</label><input id="tz" name="tz" placeholder="New York, Paris, Douala"></div><div class="fr"><label for="slot1">{t('Time slot 1', 'Créneau 1')}</label><input id="slot1" name="slot1" required placeholder="Tue 21 Oct, 6 to 7 pm"></div></div>
 <div class="f2"><div class="fr"><label for="slot2">{t('Time slot 2', 'Créneau 2')}</label><input id="slot2" name="slot2" placeholder="Wed 22 Oct, 12 to 1 pm"></div><div class="fr"><label for="slot3">{t('Time slot 3', 'Créneau 3')}</label><input id="slot3" name="slot3" placeholder="Sat 25 Oct, morning"></div></div>
 <div class="cta-row"><button class="btn" type="submit">{t('Send the brief by email', 'Envoyer le brief par courriel')}</button></div>
-<p id="brief-notice" class="notice" hidden>{t('Your email app should have opened. If not, copy the brief below and send it to', 'Votre messagerie devrait s’être ouverte. Sinon, copiez le brief ci-dessous et envoyez-le à')} {E(C.SITE['email'])}.</p>
+<p id="brief-notice" class="notice" hidden>{t('Your email app should have opened. If not, send the brief from Gmail or Outlook with the buttons at the bottom of the screen. It is also written out below.', 'Votre messagerie devrait s’être ouverte. Sinon, envoyez le brief depuis Gmail ou Outlook avec les boutons en bas de l’écran. Il est aussi écrit ci-dessous.')}</p>
 <pre class="summary" aria-live="polite"></pre>
 <div id="after-brief" hidden class="cta-row"><button class="btn ghost small" type="button" id="copy-brief">{t('Copy the brief', 'Copier le brief')}</button><input type="hidden" id="b-email"><button class="btn cobalt" type="button" data-pay="consultation">{t('Step 3: reserve the consultation', 'Étape 3 : réserver la consultation')} ${C.SITE['consult_price']}</button></div>
 </form></section>"""
@@ -404,7 +409,7 @@ def page_guide(p):
         rooms += f"""<article class="room rv"><figure class="shot"><img src="{shot_path(r.get('shot'), p)}" alt="{E(p['title'], quote=True)}, {E(r['title'], quote=True)}" loading="lazy"><figcaption>{E(p['title'])}, {t(r['title'], fr_r[0])}</figcaption></figure><div><span class="label"><b>{str(i + 1).zfill(2)}</b></span><h3 style="margin:10px 0 8px">{t(r['title'], fr_r[0])}</h3><p style="font-size:17px;line-height:1.65;color:var(--encre)">{t(r['text'], fr_r[1])}</p><h4 class="mono muted" style="margin:14px 0 6px;letter-spacing:.14em">{t('STEPS', 'ÉTAPES')}</h4><ol class="how">{how}</ol></div></article>"""
     tips = "".join(f"<li>{tf(x, f, 'tips', i)}</li>" for i, x in enumerate(g["tips"]))
     faq = "".join(f'<details class="faq"><summary>{tf(q, f, "faq", i, 0)}</summary><p>{tf(a, f, "faq", i, 1)}</p></details>' for i, (q, a) in enumerate(g["faq"]))
-    contact = "".join(f'<a class="card" href="{E(h)}"{" target=\"_blank\" rel=\"noopener\"" if h.startswith("http") else ""}><span class="label"><b>Contact</b></span><h3 style="font-size:20px">{tf(l, f, "contact", i)}</h3></a>' for i, (l, h) in enumerate(g["contact"]))
+    contact = "".join(f'<a class="card" href="{E("/contact" if h.startswith("write:") else h)}"{f" data-mail=\"re:{E(h[6:], quote=True)}\"" if h.startswith("write:") else ""}{" target=\"_blank\" rel=\"noopener\"" if h.startswith("http") else ""}><span class="label"><b>Contact</b></span><h3 style="font-size:20px">{tf(l, f, "contact", i)}</h3></a>' for i, (l, h) in enumerate(g["contact"]))
     visit = f'<a class="btn" href="{E(p["url"])}" target="_blank" rel="noopener">{t("Open", "Ouvrir")} {E(p["title"])} &#8599;</a>' if p["url"] else ""
     body = f"""<section class="block wrap" style="padding-bottom:24px">{plabel(p)}<h1 class="rv" style="margin:14px 0 12px;font-size:clamp(34px,5.5vw,70px)">{t('How to use', 'Utiliser')} {E(p['title'])}</h1><p class="lede rv">{tf(g['audience'], f, 'audience')}</p><p class="cta-row rv" style="margin-top:16px">{visit}<a class="btn ghost" href="/portfolio/{p['slug']}">{t('Platform details', 'Fiche de la plateforme')}</a><a class="btn ghost" href="#contact">Contact</a></p></section>
 <section class="wrap rv"><div class="sec-head" style="margin-bottom:14px"><span class="label"><b>{t('Guided tour', 'Visite guidée')}</b><span>{t('Real screens', 'Vrais écrans')}</span></span></div>{tour(p, g, f)}<p class="muted" style="font-size:13px;margin-top:10px">{t('Plays automatically. Use the dots or arrows to move, Pause to stop.', 'Lecture automatique. Points ou flèches pour naviguer, Pause pour arrêter.')}</p></section>
@@ -431,7 +436,7 @@ def page_tiktok():
 
 def page_contact():
     body = f"""<section class="block wrap"><span class="label rv"><b>Contact</b><span>{t(C.SITE['location'], 'Maryland, États-Unis')}</span></span><h1 class="rv" style="margin:16px 0 14px">Contact.</h1><p class="lede rv">{t('For a project, start with the brief on the services page. For anything else, email me. I reply within one business day, in French or English.', 'Pour un projet, commencez par le brief de la page services. Pour le reste, écrivez-moi. Je réponds sous un jour ouvré, en français ou en anglais.')}</p>
-<div class="grid g2 rv" style="margin-top:28px"><div class="card"><span class="label"><b>Email</b></span><h3><a href="mailto:{E(C.SITE['email'])}">{E(C.SITE['email'])}</a></h3><p style="margin:0;color:var(--encre)">{t('Projects, books, speaking, questions.', 'Projets, livres, interventions, questions.')}</p></div><div class="card"><span class="label"><b>{t('Meetings', 'Rendez-vous')}</b></span><h3>Zoom, Microsoft Teams, Google Meet</h3><p style="margin:0;color:var(--encre)">{t('Booked through the brief and confirmed by email.', 'Réservés via le brief et confirmés par courriel.')}</p><p class="cta-row" style="margin-top:10px"><a class="btn small" href="/services#brief">{t('Open the brief', 'Ouvrir le brief')}</a></p></div></div>
+<div class="grid g2 rv" style="margin-top:28px"><div class="card"><span class="label"><b>Email</b></span><h3>{write_link()}</h3><p style="margin:0;color:var(--encre)">{t('Projects, books, speaking, questions.', 'Projets, livres, interventions, questions.')}</p></div><div class="card"><span class="label"><b>{t('Meetings', 'Rendez-vous')}</b></span><h3>Zoom, Microsoft Teams, Google Meet</h3><p style="margin:0;color:var(--encre)">{t('Booked through the brief and confirmed by email.', 'Réservés via le brief et confirmés par courriel.')}</p><p class="cta-row" style="margin-top:10px"><a class="btn small" href="/services#brief">{t('Open the brief', 'Ouvrir le brief')}</a></p></div></div>
 <div class="sec-head" style="margin-top:36px"><span class="label rv"><b>{t('Platforms', 'Plateformes')}</b><span>{t('Contact each one directly', 'Contacter chacune directement')}</span></span></div>
 <div class="grid g3 rv">{"".join(f'<a class="card" href="/guides/{p["slug"]}#contact" style="gap:6px">{plabel(p)}<h3 style="font-size:20px">{E(p["title"])}</h3></a>' for p in C.PROJECTS)}</div></section>"""
     return head("Contact", "Contact William Foteping.", "/contact") + header("contact") + body + footer()
@@ -493,7 +498,7 @@ FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect w
 import hashlib
 def asset_version():
     here = os.path.dirname(os.path.abspath(__file__)); h = hashlib.sha1()
-    for n in ("style.css", "app.js", "scenes.js", "salon.css", "salon.js", "guard.js", "track.js", "live.js", "admin.js", "admin.css", "pyide.js", "pyide.css", "flag.js"):
+    for n in ("style.css", "app.js", "write.js", "scenes.js", "salon.css", "salon.js", "guard.js", "track.js", "live.js", "admin.js", "admin.css", "pyide.js", "pyide.css", "flag.js"):
         p = os.path.join(here, "assets", n)
         if os.path.exists(p): h.update(open(p, "rb").read())
     return h.hexdigest()[:8]
@@ -511,7 +516,7 @@ def write(path, s, strict=True):
     for bad, name in (("—", "em dash"), ("–", "en dash")):
         assert not strict or bad not in s, f"{name} found in {path}"
     import re as _re
-    s = _re.sub(r'(/assets/(?:style|salon|admin|pyide)\.css|/assets/(?:app|scenes|salon|guard|track|live|admin|pyide|flag)\.js)(?=["\'])', lambda m: m.group(1) + "?v=" + V, s)
+    s = _re.sub(r'(/assets/(?:style|salon|admin|pyide)\.css|/assets/(?:app|write|scenes|salon|guard|track|live|admin|pyide|flag)\.js)(?=["\'])', lambda m: m.group(1) + "?v=" + V, s)
     s = _re.sub(r'(/assets/(?:shots|motion)/[\w.-]+\.(?:webp|png|jpg|mp4))(?=["\'&])', lambda m: m.group(1) + "?v=" + file_version(m.group(1)), s)
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -546,7 +551,8 @@ def main():
     n = len(C.PROJECTS)
     for i, p in enumerate(C.PROJECTS): write(f"portfolio/{p['slug']}.html", page_project(p, C.PROJECTS[i - 1], C.PROJECTS[(i + 1) % n]))
     for p in C.PROJECTS: write(f"guides/{p['slug']}.html", page_guide(p))
-    write("finished-work.html", FINISHED.page(typo, head, header, footer, C.SITE['email']))
+    for f, h in FINISHED.pages(typo, head, header, footer): write(f, h)
+    for f, h in WRITING.pages(typo, t, head, header, footer): write(f, h)
     write("books.html", page_books())
     nb = len(C.BOOKS)
     for i, b in enumerate(C.BOOKS): write(f"books/{b['slug']}.html", page_book(b, C.BOOKS[i - 1], C.BOOKS[(i + 1) % nb]))
@@ -560,7 +566,7 @@ def main():
     write("thanks.html", page_thanks())
     write("404.html", page_404())
     write("admin.html", page_admin())
-    pages = ["/", "/portfolio"] + [f"/portfolio/{p['slug']}" for p in C.PROJECTS] + [f"/guides/{p['slug']}" for p in C.PROJECTS] + ["/finished-work", "/books"] + [f"/books/{b['slug']}" for b in C.BOOKS] + [f"/lire/{b['slug']}" for b in SALON.load_books()] + ["/tiktok", "/demo/e-xaf", "/demo/simulateur-placements", "/atelier-python"] + ["/services", "/contact"]
+    pages = ["/", "/portfolio"] + [f"/portfolio/{p['slug']}" for p in C.PROJECTS] + [f"/guides/{p['slug']}" for p in C.PROJECTS] + [FINISHED.url(m[0]) for m in FINISHED.MENU] + WRITING.paths() + ["/books"] + [f"/books/{b['slug']}" for b in C.BOOKS] + [f"/lire/{b['slug']}" for b in SALON.load_books()] + ["/tiktok", "/demo/e-xaf", "/demo/simulateur-placements", "/atelier-python"] + ["/services", "/contact"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{C.SITE['url']}{u}</loc></url>" for u in pages) + "</urlset>")
     ai = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "CCBot", "anthropic-ai", "ClaudeBot", "Claude-Web", "Google-Extended", "PerplexityBot", "Bytespider", "Amazonbot", "Applebot-Extended", "meta-externalagent", "FacebookBot", "Diffbot", "ImagesiftBot", "Omgilibot", "cohere-ai", "YouBot", "Timpibot"]
     write("robots.txt", "".join(f"User-agent: {b}\nDisallow: /\n\n" for b in ai) + f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: {C.SITE['url']}/sitemap.xml\n")

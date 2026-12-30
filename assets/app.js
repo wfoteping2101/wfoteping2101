@@ -206,7 +206,6 @@
   });
 
   /* ---------- services: reserve and pay ---------- */
-  const CONTACT = document.body.dataset.email || '';
   async function checkout(item, email, ref, btn) {
     const old = btn.textContent; btn.disabled = true; btn.textContent = 'One moment';
     try {
@@ -220,9 +219,7 @@
   }
   function fallback(item, email, ref, msg) {
     const n = $('#pay-notice'); if (n) { n.textContent = msg; n.hidden = false; }
-    const subject = encodeURIComponent('Reservation: ' + item + (ref ? ' (' + ref + ')' : ''));
-    const body = encodeURIComponent('Hello William,\n\nI would like to reserve: ' + item + '\nReference: ' + (ref || 'none') + '\nMy email: ' + (email || '') + '\n\nPlease send me the payment link.\n');
-    location.href = 'mailto:' + CONTACT + '?subject=' + subject + '&body=' + body;
+    window.wfWrite('Reservation: ' + item + (ref ? ' (' + ref + ')' : ''), 'Hello William,\n\nI would like to reserve: ' + item + '\nReference: ' + (ref || 'none') + '\nMy email: ' + (email || '') + '\n\nPlease send me the payment link.\n');
   }
   $$('[data-pay]').forEach(btn => btn.addEventListener('click', () => {
     const email = ($('#b-email') || {}).value || '';
@@ -255,8 +252,7 @@
       const { ref, text } = build();
       out.textContent = text; out.classList.add('on');
       const bEmail = $('#b-email'); if (bEmail) bEmail.value = val('email');
-      const subject = encodeURIComponent('Brief ' + ref + ', ' + val('service') + ', ' + val('name'));
-      window.open('mailto:' + CONTACT + '?subject=' + subject + '&body=' + encodeURIComponent(text), '_self');
+      window.wfWrite('Brief ' + ref + ', ' + val('service') + ', ' + val('name'), text);
       const n = $('#brief-notice'); if (n) { n.hidden = false; }
       $('#after-brief').hidden = false;
       $('#after-brief').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
