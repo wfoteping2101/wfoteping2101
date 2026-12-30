@@ -53,7 +53,7 @@ def pages(typo, t, head, header, footer):
 
     def journal(a):
         link = f'/writing/{a["slug"]}'
-        first = lambda lang: line(a[lang][1][0], lang)
+        first = lambda lang: line(a[lang][1][3], lang)
         return f"""<article class="jr rv"><a class="jr-book" href="{link}" aria-label="{html.escape(curl(a['en'][0]['title']), quote=True)}">
 <span class="jr-page" aria-hidden="true"><b>{two(a, 'title')}</b><span class="art-en">{first('en')}</span><span class="art-fr">{first('fr')}</span></span>
 <span class="jr-cover">{photo(a)}<span class="jr-label"><span class="jr-n">{t('Journal', 'Journal')} N° {a['n']}</span><strong>{two(a, 'title')}</strong><span class="jr-by">William Foteping</span></span></span></a>
