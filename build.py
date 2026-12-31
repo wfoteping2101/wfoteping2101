@@ -567,7 +567,7 @@ def main():
     write("thanks.html", page_thanks())
     write("404.html", page_404())
     write("admin.html", page_admin())
-    pages = ["/", "/portfolio"] + [f"/portfolio/{p['slug']}" for p in C.PROJECTS] + [f"/guides/{p['slug']}" for p in C.PROJECTS] + [FINISHED.url(m[0]) for m in FINISHED.MENU] + WRITING.paths() + ["/books"] + [f"/books/{b['slug']}" for b in C.BOOKS] + [f"/lire/{b['slug']}" for b in SALON.load_books()] + ["/tiktok", "/demo/e-xaf", "/demo/simulateur-placements", "/atelier-python"] + ["/services", "/contact"]
+    pages = ["/", "/portfolio"] + [f"/portfolio/{p['slug']}" for p in C.PROJECTS] + [f"/guides/{p['slug']}" for p in C.PROJECTS] + [FINISHED.url(m[0]) for m in FINISHED.MENU] + [FINISHED.url('companies/' + c['id']) for c in FINISHED.idea.COMPANIES] + WRITING.paths() + ["/books"] + [f"/books/{b['slug']}" for b in C.BOOKS] + [f"/lire/{b['slug']}" for b in SALON.load_books()] + ["/tiktok", "/demo/e-xaf", "/demo/simulateur-placements", "/atelier-python"] + ["/services", "/contact"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{C.SITE['url']}{u}</loc></url>" for u in pages) + "</urlset>")
     ai = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "CCBot", "anthropic-ai", "ClaudeBot", "Claude-Web", "Google-Extended", "PerplexityBot", "Bytespider", "Amazonbot", "Applebot-Extended", "meta-externalagent", "FacebookBot", "Diffbot", "ImagesiftBot", "Omgilibot", "cohere-ai", "YouBot", "Timpibot"]
     write("robots.txt", "".join(f"User-agent: {b}\nDisallow: /\n\n" for b in ai) + f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: {C.SITE['url']}/sitemap.xml\n")

@@ -1,7 +1,8 @@
-"""Finished Work: three services William does for people, with software he built. A first page that says what they are,
+"""Finished Work: it opens on service as software (idea.py), then three services William does for people, with software he built,
 one page per service, and one on how he works. Text is [[English||French]]; the language buttons of the site swap it.
 Kept light on purpose: two self-hosted fonts, no animation, small photographs, and videos that load only when played."""
 import html, os, re, hashlib
+import idea
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -166,14 +167,8 @@ def hub():
 <div><h3><a href="{url(s)}">[[{d['name']}]]</a></h3><p>[[{d['short']}]]</p>
 <dl><div><dt>[[You send||Vous envoyez]]</dt><dd>[[{d['send_short']}]]</dd></div><div><dt>[[You get||Vous recevez]]</dt><dd>[[{d['get_short']}]]</dd></div></dl>
 <a class="btn-k" href="{url(s)}">[[See this service||Voir ce service]] <span aria-hidden="true">&rarr;</span></a>{pdf(d['rep'], "lk", f"[[{d['repname']}]]")}</div></article>""" for n, (s, d) in enumerate(SERVICES.items()))
-    return f"""<section class="hro"><div><h1 class="say"><span>[[Send me the job.||Confiez le travail.]]</span> <span>[[Get it back finished.||Recevez-le terminé.]]</span></h1>
-<p class="lead">[[I offer three services: job reports for contractors, guest lists for events, and house records for homeowners. You have nothing to install and nothing to learn. Each one ends with a complete report in PDF. I do the work with software I built and check every page myself.||Je propose trois services : des rapports de chantier pour les artisans, des listes d'invités pour les fêtes, et le dossier complet d'une maison pour les propriétaires. Vous n'avez rien à installer ni à apprendre. Chacun se termine par un rapport complet en PDF. Je fais le travail avec des logiciels que j'ai construits et je vérifie chaque page moi-même.]]</p>
-<div class="go"><a class="btn-k" data-mail="hello" href="/contact">[[Tell me what you need||Dites-moi ce qu'il vous faut]]</a><a class="btn-o" href="#services">[[See the three services||Voir les trois services]]</a></div></div>
-{facts([("Who it is for||Pour qui", "Contractors, families planning an event, and homeowners||Les artisans, les familles qui préparent une fête et les propriétaires"),
-        ("What you send||Ce que vous envoyez", "Your photos, names or papers, in the state they are in today||Vos photos, vos noms ou vos papiers, dans l'état où ils sont aujourd'hui"),
-        ("What you get||Ce que vous recevez", "A complete report in PDF, with your files. All of it is yours||Un rapport complet en PDF, avec vos fichiers. Tout est à vous"),
-        ("The price||Le prix", "One price for the finished work, agreed in writing before I start. No subscription||Un seul prix pour le travail terminé, convenu par écrit avant de commencer. Sans abonnement")])}</section>
-<section class="services" id="services"><h2>[[The three services||Les trois services]]</h2>{rows}</section>
+    return f"""{idea.opening()}
+<section class="services" id="services"><h2>[[My three services||Mes trois services]]</h2><p class="lead sv">[[You send what you have, and each job ends with a complete report in PDF. The price is agreed in writing before I start, with no subscription.||Vous envoyez ce que vous avez, et chaque travail se termine par un rapport complet en PDF. Le prix est convenu par écrit avant de commencer, sans abonnement.]]</p>{rows}</section>
 {end()}
 <p class="credit">[[Photographs from Unsplash. App screens show demo data.||Photographies : Unsplash. Les écrans montrent des données de démonstration.]]</p>"""
 
@@ -194,9 +189,10 @@ HOW_BOOKS = """<div class="books">
 <a href="https://getsiteproof.vercel.app/#books" target="_blank" rel="noopener"><span><img src="@b1.webp" {{Cover of Proof Pays||Couverture de Proof Pays}} loading="lazy" width="400" height="600"><img src="@b2.webp" {{Cover of Every Job. Every Photo., the SiteProof field guide||Couverture de Every Job. Every Photo., le guide de terrain de SiteProof}} loading="lazy" width="400" height="600"><img src="@b3.webp" {{Cover of Proof on Every Job||Couverture de Proof on Every Job}} loading="lazy" width="400" height="600"></span><h3>[[For contractors, free to read||Pour les artisans, en lecture libre]]</h3><p>[[Proof Pays, Every Job. Every Photo. and Proof on Every Job||Proof Pays, Every Job. Every Photo. et Proof on Every Job, en anglais]]</p></a>
 <a href="https://keystone-home-five.vercel.app/book/" target="_blank" rel="noopener"><span><img src="@b4.webp" {{Cover of Inside Your House by William Foteping||Couverture de Inside Your House, de William Foteping}} loading="lazy" width="400" height="602"></span><h3>[[For homeowners, first chapter free||Pour les propriétaires, premier chapitre gratuit]]</h3><p>[[Inside Your House, how every system works and how to keep it running||Inside Your House, comment fonctionne chaque équipement et comment l'entretenir, en anglais]]</p></a></div>"""
 
-MENU = [("", "Overview", "Aperçu"), ("contractors", "Job reports", "Rapports de chantier"), ("hosts", "Guest lists", "Listes d'invités"), ("homeowners", "House records", "Dossier de maison"), ("how-it-works", "How I work", "Ma façon de travailler")]
-TITLES = {"contractors": "Job reports for contractors", "hosts": "Invitations and guest lists for events", "homeowners": "House records for homeowners", "how-it-works": "How I work"}
-DESCS = {"": "Three services by William Foteping: job reports for contractors, guest lists for events and house records for homeowners. You send what you have and get the finished files.",
+MENU = [("", "Overview", "Aperçu"), ("contractors", "Job reports", "Rapports de chantier"), ("hosts", "Guest lists", "Listes d'invités"), ("homeowners", "House records", "Dossier de maison"), ("how-it-works", "How I work", "Ma façon de travailler"), ("companies", "Companies", "Entreprises"), ("articles", "Articles", "Articles")]
+TITLES = {"contractors": "Job reports for contractors", "hosts": "Invitations and guest lists for events", "homeowners": "House records for homeowners", "how-it-works": "How I work", "companies": "Example companies that sell finished work", "articles": "100 articles on service as software"}
+DESCS = {"": "Who already sells finished work, and how: seventeen example companies, one hundred articles, and three services by William Foteping, each with a complete sample report.",
+         "companies": "Companies that sell finished work: what each one does, how, and for how much, with links.", "articles": "One hundred articles on service as software, sorted by the question they answer.",
          "contractors": "Your crew takes the photos. You get a PDF report, signed change orders, a signed completion form and the final invoice.",
          "hosts": "You give the names. You get the invitations, a complete party file in PDF and one film, in English and French.",
          "homeowners": "One visit, and you get a list of every system in the house, your papers in order and a ten-year plan.",
@@ -231,7 +227,10 @@ def how():
 {tabs([("steps", "The five steps||Les cinq étapes", HOW_STEPS), ("price", "Price and promises||Prix et engagements", HOW_PRICE), ("who", "Who does the work||Qui fait le travail", HOW_WHO), ("books", "The books||Les livres", HOW_BOOKS)])}
 {end()}"""
 
-def body(slug): return hub() if not slug else how() if slug == "how-it-works" else service(slug)
+def body(slug):
+    if slug == "companies": return idea.companies(tabs, steps) + end()
+    if slug == "articles": return idea.articles() + end()
+    return hub() if not slug else how() if slug == "how-it-works" else service(slug)
 
 def pages(typo, head, header, footer):
     """Yields (file, html). Visitors write through links that never show an address."""
@@ -239,3 +238,7 @@ def pages(typo, head, header, footer):
     for slug, _, _ in MENU:
         yield url(slug)[1:] + ".html", (head(TITLES.get(slug, "Finished Work"), DESCS[slug], url(slug), extra) + header("finished")
             + render(f'<div class="fw" id="top">{menu(slug)}\n{body(slug)}\n</div>', typo) + footer())
+    for i, c in enumerate(idea.COMPANIES):
+        s = f"companies/{c['id']}"; line = c["line"].split("||")[0]
+        yield url(s)[1:] + ".html", (head(f"{c['name']}, an example of service as software", f"{c['name']}: {line[0].lower() + line[1:]}. How it goes and what it costs.", url(s), extra) + header("finished")
+            + render(f'<div class="fw" id="top">{menu("companies")}\n{idea.company(i, tabs)}\n{end()}\n</div>', typo) + footer())
