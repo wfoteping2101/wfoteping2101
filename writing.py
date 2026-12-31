@@ -1,7 +1,7 @@
 """Writing: a shelf of journals. Each one is an article of nine handwritten, upright pages, in English and French.
 
 To add an article, put these in the repository:
-  writing/<slug>.en.md and <slug>.fr.md      the text (title, standfirst, byline, paragraphs, sources)
+  writing/<slug>.en.md and <slug>.fr.md      the text (title, standfirst, byline, paragraphs; sources are optional)
   writing/<slug>.json                        the cover colour and the nine pages: the first words of each page in both
                                              languages, the photograph's description, the paragraph it follows and
                                              who took it (real photographs only, never generated or staged ones)
@@ -20,7 +20,7 @@ def _load(path):
     src = open(path, encoding="utf-8").read()
     meta, text = re.match(r"---\n(.*?)\n---\n(.*)", src, re.S).groups()
     meta = {k.strip(): v.strip().strip('"') for k, v in (l.split(":", 1) for l in meta.splitlines())}
-    text, sources = text.strip().split("\n## Sources\n")
+    text, _, sources = text.strip().partition("\n## Sources\n")
     title, stand, byline, *paras = text.strip().split("\n\n")
     assert title == "# " + meta["title"] and stand == f"*{meta['standfirst']}*" and byline.startswith(meta["author"] + ", "), path + " opens differently than expected"
     return {"meta": meta, "paras": paras, "sources": [l[2:] for l in sources.strip().splitlines()]}
@@ -88,7 +88,7 @@ def pages(typo, t, head, header, footer):
         return f"""<span class="cv" style="--cv:{a['color']}"><span class="cv-spine" aria-hidden="true"><i>William Foteping</i><i>{t('Journal', 'Journal')} {a['n']}</i></span>
 <span class="cv-face"><span class="cv-mast">Journal</span><span class="cv-line"><i>William Foteping</i><i>{t(f'Number {a["n"]}', f'Numéro {a["n"]}')}</i><i>{date(a, False)}</i></span>
 <span class="cv-photo">{img(a, 'cover', a['cover'])}</span>
-<strong>{two(a, 'title')}</strong><span class="cv-in"><i>{t('The article', typo("L'article"))}</i><b>1</b><i>{t('Sources', 'Sources')}</i><b>{PAGES}</b><i>{t('Cover photograph', 'Photo de couverture')}</i><b>{a['cover_credit']}</b></span></span></span>"""
+<strong>{two(a, 'title')}</strong><span class="cv-in"><i>{t('The article', typo("L'article"))}</i><b>1</b>{'<i>Sources</i><b>' + str(PAGES) + '</b>' if a['en']['sources'] else ''}<i>{t('Cover photograph', 'Photo de couverture')}</i><b>{a['cover_credit']}</b></span></span></span>"""
 
     def journal(a):
         link = f'/writing/{a["slug"]}'
@@ -110,7 +110,7 @@ def pages(typo, t, head, header, footer):
                     if k == plan["after"]: out.append(photo)
                     out.append(f'<p{" class=\"cont\"" if cont else ""}>{line(p, lang)}</p>')
                 if photo not in out: out.append(photo)
-                if i == PAGES - 1:
+                if i == PAGES - 1 and a[lang]["sources"]:
                     out.append("<section class=\"src\"><h2>Sources</h2><ul>" + "".join(f"<li>{line(s, lang)}</li>" for s in a[lang]["sources"]) + "</ul></section>")
                 return f'<div class="art-{lang} hand" lang="{lang}">{"".join(out)}</div>'
             opening = f'<header class="hd"><h1>{two(a, "title")}</h1><p class="hs">{two(a, "standfirst")}</p><p class="hb">William Foteping, {date(a)}</p></header>' if i == 0 else ""
