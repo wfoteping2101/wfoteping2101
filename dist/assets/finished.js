@@ -39,5 +39,7 @@
   });
   if (location.hash.length > 1) show(location.hash.slice(1), true);
   addEventListener('hashchange', () => show(location.hash.slice(1), true));
+  const reports = () => { const L = document.documentElement.lang === 'fr' ? 'Fr' : 'En'; $$('.fw a[data-href-fr]').forEach(a => { a.href = a.dataset['href' + L]; }); $$('.fw img[data-src-fr]').forEach(i => { i.src = i.dataset['src' + L]; }); };
+  reports(); addEventListener('wf-lang', reports);
   addEventListener('wf-lang', e => $$('.fw [data-alt-fr]').forEach(i => { i.dataset.altEn = i.dataset.altEn || i.alt; i.alt = e.detail === 'fr' ? i.dataset.altFr : i.dataset.altEn; }));
 })();
