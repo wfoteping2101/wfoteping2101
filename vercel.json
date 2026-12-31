@@ -87,6 +87,16 @@
   ],
   "redirects": [
     {
+      "source": "/finished-work/companies/:slug*",
+      "destination": "/finished-work",
+      "permanent": false
+    },
+    {
+      "source": "/finished-work/articles",
+      "destination": "/finished-work",
+      "permanent": false
+    },
+    {
       "source": "/studio",
       "destination": "https://claude.ai/artifact/13VsrjKSLhC1rrVeGyic27",
       "permanent": false
