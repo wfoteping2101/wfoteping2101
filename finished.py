@@ -1,6 +1,6 @@
 """Finished Work: three services William does for people, with software he built. A first page that says what they are,
 one page per service, and one on how he works. Text is [[English||French]]; the language buttons of the site swap it.
-Kept light on purpose: two self-hosted fonts, no animation, small photographs."""
+Kept light on purpose: two self-hosted fonts, no animation, small photographs, and videos that load only when played."""
 import html, os, re, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,6 +20,15 @@ def facts(rows):
 def bullets(items): return '<ul class="list">' + "".join(f"<li>[[{x}]]</li>" for x in items) + "</ul>"
 
 def steps(items): return '<ol class="stp">' + "".join(f"<li><h3>[[{a}]]</h3><p>[[{b}]]</p></li>" for a, b in items) + "</ol>"
+
+def film(name, secs, title, note, marks):
+    """The whole product on video, one file per language. It loads on play; the list jumps to a step."""
+    src = {l: _v(f"/assets/finished/{name}-walkthrough-{l}.mp4") for l in ("en", "fr")}; pic = {l: _v(f"/assets/finished/{name}-walkthrough-{l}.webp") for l in ("en", "fr")}
+    m = lambda t: f"{int(t) // 60}:{int(t) % 60:02d}"
+    li = "".join(f'<li><button type="button" data-t="{t}"><b>{m(t)}</b>[[{x}]]</button></li>' for t, x in marks)
+    en, fr = title.split("||")
+    return f"""<div class="film"><div class="scr"><video controls playsinline preload="none" width="1080" height="1920" src="{src['en']}" data-src-en="{src['en']}" data-src-fr="{src['fr']}" data-pic-en="{pic['en']}" data-pic-fr="{pic['fr']}" aria-label="{html.escape(en, quote=True)}"></video><button class="ply" type="button" hidden><i></i><span class="sr">[[Play the video||Lire la vidéo]]</span></button></div>
+<div class="txt"><h3>[[{title}]]</h3><p>[[It lasts {m(secs)} and has no sound. Pick a step to go straight to it.||Elle dure {m(secs)} et n'a pas de son. Choisissez une étape pour y aller directement.]]</p><ol>{li}</ol><p class="note">[[{note}]]</p></div></div>"""
 
 # ---------------------------------------------------------------- the three services
 SERVICES = {
@@ -47,21 +56,22 @@ SERVICES = {
          ("You receive the file||Vous recevez le dossier", "I check the report before it goes out under your name. If something on the list is missing, I fix it.||Je vérifie le rapport avant qu'il parte à votre nom. S'il manque quelque chose sur la liste, je corrige.")],
   price=["How many stages and photos the job has||Le nombre d'étapes et de photos du chantier", "How many change orders need writing||Le nombre d'avenants à rédiger", "How soon you need the file||Le délai dans lequel il vous faut le dossier"],
   no="I don’t price your work, pull permits or give legal advice.||Je ne chiffre pas vos travaux, je ne demande pas de permis et je ne donne pas de conseil juridique.",
-  example="""<div class="show">
-  <div class="cell"><div class="plate"><img src="@timeline.webp" {{The customer's private page in SiteProof: a bathroom remodel shown day by day, with before, during and after photos||La page privée du client dans SiteProof : la rénovation d'une salle de bains, jour après jour, avec les photos avant, pendant et après}} loading="lazy" width="764" height="1436"></div></div>
-  <div class="cell"><div class="sheet">
-   <h3>[[Alvarez bathroom, progress report||Salle de bains Alvarez, rapport d'avancement]]</h3><p class="sub">[[Your logo goes here, not mine||Votre logo se place ici, pas le mien]]</p>
-   <ul class="rows pic">
-    <li><img src="@t1.webp" alt="" loading="lazy">[[Room cleared and floor protected before demolition<small>Before, Dec 12</small>||Pièce vidée et sol protégé avant la démolition<small>Avant, 12 déc.</small>]]</li>
-    <li><img src="@t2.webp" alt="" loading="lazy">[[New metal-stud framing, shower wall and niche<small>During, Dec 15</small>||Nouvelle ossature métallique, mur de douche et niche<small>Pendant, 15 déc.</small>]]</li>
-    <li><img src="@t3.webp" alt="" loading="lazy">[[Framing inspected, board delivered<small>During, Dec 18</small>||Ossature inspectée, panneaux livrés<small>Pendant, 18 déc.</small>]]</li>
-    <li><img src="@t4.webp" alt="" loading="lazy">[[Setting the toilet and connecting supplies<small>During, Dec 27</small>||Pose des toilettes et raccordement de l'eau<small>Pendant, 27 déc.</small>]]</li>
-    <li><img src="@t5.webp" alt="" loading="lazy">[[Finished shower and vanity<small>After, Dec 29</small>||Douche et meuble-lavabo terminés<small>Après, 29 déc.</small>]]</li>
-   </ul>
-   <p class="sign">[[“I have walked the finished work with the crew and confirm the work described for this job has been completed.” Your customer signs under this line, from a phone.||« J'ai parcouru les travaux terminés avec l'équipe et je confirme que les travaux décrits pour ce chantier ont été réalisés. » Votre client signe sous cette phrase, depuis un téléphone.]]</p>
-   <p class="foot">[[From the SiteProof demo job. The company and the customer are fictional.||Tiré du chantier de démonstration de SiteProof. L'entreprise et le client sont fictifs.]]</p>
-  </div></div>
- </div>"""),
+  example=film("siteproof", 86, "One job in SiteProof, from the first photo to the invoice||Un chantier dans SiteProof, de la première photo à la facture", "This is SiteProof’s demo company. The company and its customers are made up.||C'est l'entreprise de démonstration de SiteProof. L'entreprise et ses clients sont inventés.", [
+    (0.0, "One job, start to finish||Un chantier, du début à la fin"),
+    (5.2, "Every job gets its page||Chaque chantier a sa page"),
+    (11.45, "Your crew takes the photos||Votre équipe prend les photos"),
+    (15.65, "Before, during and after||Avant, pendant et après"),
+    (21.4, "The problem, pointed out||Le problème, bien visible"),
+    (26.3, "Extra work, in writing||Les travaux en plus, par écrit"),
+    (31.4, "Your customer approves it||Votre client donne son accord"),
+    (38.4, "Nothing is covered too soon||Rien n'est recouvert trop tôt"),
+    (43.7, "Proof behind each photo||Une preuve derrière chaque photo"),
+    (50.7, "A log for every day||Un journal pour chaque jour"),
+    (56.8, "The report, written for you||Le rapport, rédigé pour vous"),
+    (63.5, "Your customer follows along||Votre client suit le chantier"),
+    (71.5, "The job is signed off||Les travaux sont acceptés"),
+    (76.4, "Then the invoice goes out||Puis la facture part"),
+    (81.1, "That is your finished file||Voilà votre dossier terminé")])),
 
  "hosts": dict(
   mail="event", photo='<img src="@seal.webp" {{Hands pressing a wax seal onto an envelope||Des mains pressent un sceau de cire sur une enveloppe}} width="900" height="900"',
@@ -87,22 +97,20 @@ SERVICES = {
          ("You receive the film||Vous recevez le film", "Guests add their clips from any phone, with no app to install. The software puts the film together, and I watch all of it before you do.||Les invités ajoutent leurs vidéos depuis n'importe quel téléphone, sans application à installer. Le logiciel monte le film, et je le regarde en entier avant vous.")],
   price=["How many households you invite||Le nombre de foyers invités", "Whether the invitation is in one language or two||Une invitation dans une langue ou dans deux", "Whether you want the film||Avec ou sans le film"],
   no="I don’t book venues, caterers or musicians.||Je ne réserve ni salle, ni traiteur, ni musiciens.",
-  example="""<div class="show">
-  <div class="cell"><div class="sheet">
-   <h3>[[The sheet your caterer gets||La feuille que reçoit votre traiteur]]</h3><p class="sub">[[Every reply, menu and allergy in one spreadsheet||Chaque réponse, menu et allergie dans un seul tableau]]</p>
-   <div class="big"><p><b>86</b>[[guests||invités]]</p><p><b>41</b>[[households||foyers]]</p><p><b>7</b>[[still waiting||en attente]]</p></div>
-   <ul class="rows two">
-    <li>[[Marco &amp; Elena<small>Fish, vegetarian</small>||Marco &amp; Elena<small>Poisson, végétarien</small>]][[Coming, 2||Viennent, 2]]</li>
-    <li>[[The Mensah family<small>Meat, meat, child</small>||La famille Mensah<small>Viande, viande, enfant</small>]][[Coming, 3||Viennent, 3]]</li>
-    <li>[[Aunt Ruth<small>Gluten free</small>||Tante Ruth<small>Sans gluten</small>]][[Coming, 1||Vient, 1]]</li>
-    <li><span>Daniel Weber</span>[[Declined||Absent]]</li>
-    <li>[[Sofia &amp; Luca<small>I tell you, so you can call them</small>||Sofia &amp; Luca<small>Je vous le dis, pour que vous les appeliez</small>]][[Not opened yet||Pas encore ouverte]]</li>
-   </ul>
-   <img class="fill" src="@table.webp" {{A place setting with a menu card, brass cutlery and fresh flowers||Un couvert avec un menu, des couverts en laiton et des fleurs fraîches}} loading="lazy" style="object-position:50% 62%">
-   <p class="foot">[[Example replies from Under Seal, the invitation app inside Party Party Party. The guests are fictional.||Exemples de réponses dans Under Seal, l'application d'invitations de Party Party Party. Les invités sont fictifs.]]</p>
-  </div></div>
-  <div class="cell"><div class="plate"><img src="@envelope.webp" {{A sealed digital envelope with embossed magnolias and a pink wax seal, waiting for a guest to tap it open||Une enveloppe numérique scellée, ornée de magnolias en relief et d'un sceau de cire rose, que l'invité ouvre d'un geste}} loading="lazy" width="800" height="1325"></div></div>
- </div>"""),
+  example=film("party", 89, "One party in Party Party Party, from the guest list to the film||Une fête dans Party Party Party, de la liste d'invités au film", "These are the demo invitation and the demo album. The guests are made up.||Ce sont l'invitation et l'album de démonstration. Les invités sont inventés.", [
+    (0.0, "A party, from list to film||Une fête, de la liste au film"),
+    (5.2, "First, the card||D'abord, la carte"),
+    (9.85, "Then, the guest list||Ensuite, la liste d'invités"),
+    (17.9, "A sealed envelope arrives||Une enveloppe scellée arrive"),
+    (22.55, "The invitation opens||L'invitation s'ouvre"),
+    (29.2, "Everything they need to know||Tout ce qu'il faut savoir"),
+    (43.3, "Gifts, with no duplicates||Des cadeaux sans doublons"),
+    (49.3, "One reply says it all||Une réponse qui dit tout"),
+    (55.4, "The count, always current||Le compte, toujours à jour"),
+    (61.35, "At the party, guests film||Pendant la fête, on filme"),
+    (70.35, "One album for everyone||Un seul album pour tous"),
+    (78.05, "Then, the film||Puis, le film"),
+    (85.0, "What you keep||Ce qui vous reste")])),
 
  "homeowners": dict(
   mail="house", photo='<img src="@house.webp" {{A white two-story house with a covered porch in autumn||Une maison blanche à étage, avec une galerie couverte, en automne}} width="900" height="900"',
@@ -128,22 +136,19 @@ SERVICES = {
          ("We go through it||Nous le relisons ensemble", "I go through the plan with you, line by line, and you keep the whole file.||Je relis le plan avec vous, ligne par ligne, et vous gardez tout le dossier.")],
   price=["The size of the house||La taille de la maison", "How many systems it has||Le nombre d'équipements", "How many papers there are to sort||La quantité de papiers à trier"],
   no="This is not a home inspection, and an estimate is not a quote.||Ce n'est pas une inspection immobilière, et une estimation n'est pas un devis.",
-  example="""<div class="show">
-  <div class="cell"><div class="plate"><img src="@plan.webp" {{A ten-year capital plan in Keystone: totals, monthly saving and a bar chart of likely replacements by year||Un plan sur dix ans dans Keystone : totaux, épargne mensuelle et graphique des remplacements probables par année}} loading="lazy" width="832" height="1252"></div></div>
-  <div class="cell"><div class="sheet">
-   <h3>[[From one house file||Extrait d'un dossier de maison]]</h3><p class="sub">[[29 systems, 8 documents, one report||29 équipements, 8 documents, un rapport]]</p>
-   <ul class="rows two">
-    <li>[[Water heater, 50 gal gas<small>Bradford White, 2016</small>||Chauffe-eau à gaz, 190 litres<small>Bradford White, 2016</small>]][[10 years<small>past typical life</small>||10 ans<small>durée habituelle dépassée</small>]]</li>
-    <li>[[Roof, architectural shingles<small>2008</small>||Toiture en bardeaux<small>2008</small>]][[18 years<small>late in life</small>||18 ans<small>en fin de vie</small>]]</li>
-    <li>[[Central air conditioner<small>Carrier, 2011</small>||Climatisation centrale<small>Carrier, 2011</small>]][[15 years<small>past typical life</small>||15 ans<small>durée habituelle dépassée</small>]]</li>
-    <li>[[Sump pump<small>Zoeller, 2018</small>||Pompe de puisard<small>Zoeller, 2018</small>]][[8 years<small>near the end</small>||8 ans<small>proche de la fin</small>]]</li>
-    <li>[[Electrical panel, 200 A<small>Square D, 1998</small>||Tableau électrique, 200 A<small>Square D, 1998</small>]][[28 years<small>late in life</small>||28 ans<small>en fin de vie</small>]]</li>
-    <li>[[Windows, 22 of them<small>1998</small>||Fenêtres, 22 au total<small>1998</small>]][[28 years<small>past typical life</small>||28 ans<small>durée habituelle dépassée</small>]]</li>
-    <li>[[Smart thermostat<small>ecobee, 2022</small>||Thermostat connecté<small>ecobee, 2022</small>]][[4 years<small>early in life</small>||4 ans<small>en début de vie</small>]]</li>
-   </ul>
-   <p class="foot">[[From the Keystone demo house. The house is fictional, and the costs are national planning estimates.||Tiré de la maison de démonstration de Keystone. La maison est fictive, et les coûts sont des estimations nationales.]]</p>
-  </div></div>
- </div>"""),
+  example=film("keystone", 77, "One house in Keystone, from the visit to the report||Une maison dans Keystone, de la visite au rapport", "This is Keystone’s demo house. It is made up, and its costs are national planning estimates.||C'est la maison de démonstration de Keystone. Elle est inventée, et ses coûts sont des estimations nationales.", [
+    (0.0, "A whole house, on record||Toute la maison, par écrit"),
+    (5.2, "The house at a glance||La maison en un coup d'œil"),
+    (11.7, "Every system is listed||Chaque équipement est noté"),
+    (19.0, "Open any one of them||Ouvrez-en un seul"),
+    (26.5, "What is coming, and when||Ce qui vient, et quand"),
+    (31.7, "How much to set aside||Combien mettre de côté"),
+    (38.3, "Your papers, in order||Vos papiers, en ordre"),
+    (44.4, "Later, you just say it||Ensuite, il suffit de le dire"),
+    (53.3, "The house remembers||La maison se souvient"),
+    (58.9, "Small jobs, on time||Le petit entretien, à temps"),
+    (63.4, "Ready to hand over||Prêt à remettre"),
+    (72.75, "Your house, in one file||Votre maison, en un dossier")])),
 }
 
 def end(mail="hello", ask="Write to me||Écrivez-moi"):
@@ -212,7 +217,7 @@ def service(slug):
 <div class="pic">{d['photo']}></div></section>
 {facts(d['facts']).replace('class="fx"', 'class="fx four"')}
 {tabs([("what-you-get", "What you get||Ce que vous recevez", f'<div class="cols two"><div>{bullets(d["get"])}</div><p class="done">[[{d["done"]}]]</p></div>'),
-       ("example", "See an example||Voir un exemple", d["example"]),
+       ("example", "Watch an example||Exemple en vidéo", d["example"]),
        ("how-it-goes", "How it goes||Le déroulement", steps(d["steps"])),
        ("price", "The price||Le prix", price)])}
 {end(d['mail'], d['ask'])}"""

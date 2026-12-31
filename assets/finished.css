@@ -68,26 +68,24 @@
 .fw .stp li::before{content:counter(s);font:400 40px/1 var(--serif);color:var(--green)}
 .fw .stp p{color:var(--encre)}
 
-/* examples */
-.fw .show{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,34px)}
-.fw .plate{height:100%;display:flex;align-items:center;justify-content:center;background:var(--pierre);border-radius:6px;padding:clamp(22px,4vw,56px)}
-.fw .plate img{width:min(100%,420px);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.2)}
-.fw .sheet{height:100%;background:var(--blanc);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,2.8vw,40px);display:flex;flex-direction:column}
-.fw .sheet h3{font:400 clamp(25px,2.1vw,32px)/1.15 var(--serif)}
-.fw .sheet :is(.sub,.foot,small){color:var(--gris);font-size:16px;line-height:1.45}
-.fw .sheet .sub{margin-top:6px}
-.fw .sheet .foot{margin-top:auto;padding-top:20px}
-.fw .sheet small{display:block}
-.fw .rows{margin-top:20px!important}
-.fw .rows li{display:grid;gap:4px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.4}
-.fw .rows li:last-child{border-bottom:1px solid var(--line)}
-.fw .pic li{grid-template-columns:clamp(64px,7vw,92px) 1fr}
-.fw .two li{grid-template-columns:1fr auto}
-.fw .two li>span:last-child{text-align:right}
-.fw .big{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin-top:20px}
-.fw .big b{display:block;font:400 clamp(38px,4vw,58px)/1 var(--serif)}
-.fw .sign{margin-top:20px!important;font-size:17px;line-height:1.5;background:var(--craie-2);padding:16px 18px!important}
-.fw .fill{flex:1 1 150px;min-height:150px;margin-top:22px;object-fit:cover;height:0}
+/* walkthrough videos */
+.fw .film{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(28px,5vw,84px);align-items:start}
+.fw .scr{position:relative;border-radius:18px;overflow:hidden;background:#F4EEE3;border:1px solid var(--line);aspect-ratio:9/16}
+.fw .scr video{display:block;width:100%;height:100%;background:#F4EEE3}
+.fw .ply{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;padding:0;border:0;border-radius:50%;background:var(--green);cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.28)}
+.fw .ply[hidden]{display:none}
+.fw .ply:hover{background:#111}
+.fw .ply:focus-visible{outline:3px solid #111;outline-offset:3px}
+.fw .ply i{position:absolute;left:37px;top:29px;border-left:28px solid #fff;border-top:17px solid transparent;border-bottom:17px solid transparent}
+.fw .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fw .film h3{font:400 clamp(27px,2.5vw,38px)/1.14 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.fw .film h3 + p{margin-top:12px;color:var(--encre)}
+.fw .film ol{margin-top:20px;border-top:1px solid var(--line)}
+.fw .film ol button{display:grid;grid-template-columns:3.1em minmax(0,1fr);gap:8px;align-items:baseline;width:100%;min-height:44px;padding:8px 10px 8px 0;border:0;border-bottom:1px solid var(--line);background:none;font:400 18px/1.35 var(--sans);color:var(--fusain);text-align:left;cursor:pointer}
+.fw .film ol b{font-weight:400;font-variant-numeric:tabular-nums;color:var(--gris)}
+.fw .film ol button:hover,.fw .film ol button[aria-current]{color:var(--green);font-weight:600}
+.fw .film ol button[aria-current] b{color:var(--green)}
+.fw .film .note{margin-top:18px;color:var(--gris);font-size:16px;line-height:1.45}
 
 .fw .who{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;max-width:62em}
 .fw .who h3{font:400 clamp(29px,3vw,42px)/1.1 var(--serif)}
@@ -110,7 +108,8 @@
 
 @media(max-width:1000px){.fw .fx.four{grid-template-columns:1fr 1fr}.fw .stp li{grid-template-columns:52px minmax(0,1fr)}.fw .stp p{grid-column:2}}
 @media(max-width:820px){
-.fw :is(.hro,.row,.show,.cols,.cols.two,.books){grid-template-columns:minmax(0,1fr)}
+.fw :is(.hro,.row,.film,.cols,.cols.two,.books){grid-template-columns:minmax(0,1fr)}
+.fw .scr{width:100%;max-width:430px;margin:0 auto}
 .fw .hro.svc .pic{order:-1}
 .fw .hro.svc .pic img{aspect-ratio:16/10}
 .fw .hro{gap:28px;padding-top:26px}
