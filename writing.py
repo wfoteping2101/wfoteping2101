@@ -10,7 +10,7 @@ import glob, hashlib, html, json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGES = 9
-HAND = "/assets/fonts/parisienne.woff2"
+HAND = "/assets/fonts/kalam.woff2"
 
 def _v(rel):
     return rel + "?v=" + hashlib.sha1(open(os.path.join(HERE, rel.lstrip("/")), "rb").read()).hexdigest()[:8]

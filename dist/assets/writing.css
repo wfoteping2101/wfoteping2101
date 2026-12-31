@@ -1,6 +1,6 @@
 .sky{display:none}
 /* Writing: a shelf of journals, and the nine handwritten pages inside each one. The paper and the ink keep their colours in the dark theme. */
-@font-face{font-family:"Hand";src:url(/assets/fonts/parisienne.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Hand";src:url(/assets/fonts/kalam.woff2) format("woff2");font-display:block}
 html[lang="fr"] .art-en,html:not([lang="fr"]) .art-fr{display:none!important}
 .wr{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(48px,8vw,110px)}
 .wr h1{margin:0 0 clamp(24px,3.5vw,44px)}
@@ -8,7 +8,7 @@ html[lang="fr"] .art-en,html:not([lang="fr"]) .art-fr{display:none!important}
 .jr + .jr{margin-top:clamp(56px,8vw,110px)}
 .jr-book{position:relative;display:block;aspect-ratio:3/4.1;margin-right:8px;color:#1B1A17;text-decoration:none;perspective:1900px;container-type:inline-size}
 .jr-book::before{content:"";position:absolute;inset:6px -8px -8px 5px;border-radius:2px 4px 4px 2px;background:repeating-linear-gradient(90deg,#F4EEE1 0 2px,#D9CFBC 2px 3px);box-shadow:0 32px 60px -20px rgba(27,26,23,.5)}
-.jr-under{position:absolute;inset:0;overflow:hidden;border-radius:2px 4px 4px 2px;background:#FCF8EF;padding:14cqw 10cqw 8cqw 16cqw;font:400 5.6cqw/1.45 "Hand",cursive;color:#1D2A55}
+.jr-under{position:absolute;inset:0;overflow:hidden;border-radius:2px 4px 4px 2px;background:#FCF8EF;padding:14cqw 10cqw 8cqw 16cqw;font:400 5cqw/1.55 "Hand",cursive;color:#1D2A55}
 .jr-under b{display:block;font-size:9.4cqw;font-weight:400;line-height:1.15;margin-bottom:.5em}
 
 /* the cover: spine, masthead, issue line, photograph, title, contents */
@@ -41,15 +41,15 @@ html[lang="fr"] .art-en,html:not([lang="fr"]) .art-fr{display:none!important}
 .bk-lang button[aria-pressed="true"]{background:var(--fusain);color:var(--craie)}
 .bk-pages{position:relative;container-type:inline-size;perspective:2400px;scroll-margin-top:76px}
 .bk-pages::before{content:"";position:absolute;inset:5px -5px -6px 4px;border-radius:2px 5px 5px 2px;background:repeating-linear-gradient(90deg,#F4EEE1 0 2px,#D9CFBC 2px 3px);box-shadow:0 30px 60px -26px rgba(27,26,23,.5)}
-.pg{--lh:36px;position:relative;box-sizing:border-box;display:flex;flex-direction:column;min-height:142cqw;padding:46px 58px 54px 66px;background:linear-gradient(90deg,rgba(60,45,20,.16),rgba(60,45,20,.04) 14px,transparent 44px),#FCF8EF;border-radius:2px 5px 5px 2px;color:#16224C;transform-origin:left center;backface-visibility:hidden}
+.pg{--lh:35px;position:relative;box-sizing:border-box;display:flex;flex-direction:column;min-height:142cqw;padding:46px 58px 54px 66px;background:linear-gradient(90deg,rgba(60,45,20,.16),rgba(60,45,20,.04) 14px,transparent 44px),#FCF8EF;border-radius:2px 5px 5px 2px;color:#16224C;transform-origin:left center;backface-visibility:hidden}
 .pg + .pg{margin-top:18px}
-.hand,.hd{font:400 26px/var(--lh) "Hand",cursive}
+.hand,.hd{font:400 22px/var(--lh) "Hand",cursive}
 .hand{flex:1;display:flex;flex-direction:column}
 .hand p{margin:0;text-indent:1.5em;text-wrap:pretty;overflow-wrap:break-word}
 .hand p.cont,.pg .hd + .hand > p:first-child{text-indent:0}
 .hand a{color:inherit;text-decoration:underline;text-decoration-color:#7F95E0;text-decoration-thickness:1.5px;text-underline-offset:.2em}
 .hand a:hover{color:#1C3FBF}
-.hd h1{font:400 58px/1.08 "Hand",cursive;letter-spacing:0;margin:0 0 14px;color:#1D2A55;text-wrap:balance}
+.hd h1{font:400 50px/1.14 "Hand",cursive;letter-spacing:0;margin:0 0 14px;color:#1D2A55;text-wrap:balance}
 .hd .hs{margin:0 0 8px;color:#3D4C82}
 .hd .hb{margin:0 0 22px;padding-bottom:14px;border-bottom:1.5px solid #B9C3E6;font-size:.86em;color:#3D4C82}
 .hand figure{flex:1 1 0;min-height:250px;margin:20px 0 22px;position:relative}
@@ -57,11 +57,11 @@ html[lang="fr"] .art-en,html:not([lang="fr"]) .art-fr{display:none!important}
 .hand figure:last-child{margin-bottom:0}
 .hand img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:9px solid #fff;box-sizing:border-box;box-shadow:0 1px 2px rgba(40,30,10,.28),0 10px 22px -10px rgba(40,30,10,.45)}
 .pg:nth-child(odd) figure{transform:rotate(-.7deg)}.pg:nth-child(even) figure{transform:rotate(.6deg)}
-.src{--lh:27px;margin-top:6px;padding-top:12px;border-top:1.5px solid #B9C3E6;font-size:20px;line-height:var(--lh)}
+.src{--lh:26px;margin-top:6px;padding-top:12px;border-top:1.5px solid #B9C3E6;font-size:17px;line-height:var(--lh)}
 .src h2{font:400 1.35em/1.3 "Hand",cursive;margin:0 0 4px;color:inherit}
 .src ul{margin:0;padding:0;list-style:none}
 .src li{padding:2px 0}
-.no{position:absolute;left:0;right:0;bottom:15px;text-align:center;font:400 20px/1 "Hand",cursive;color:#3D4C82}
+.no{position:absolute;left:0;right:0;bottom:15px;text-align:center;font:400 18px/1 "Hand",cursive;color:#3D4C82}
 .bk-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:26px}
 .bk-nav .nums{display:flex;gap:2px}
 .bk-nav .nums a{display:grid;place-items:center;width:40px;height:44px;border-radius:8px;text-decoration:none;color:var(--fusain);font:500 16px/1 var(--sans)}
@@ -90,11 +90,11 @@ html[lang="fr"] .art-en,html:not([lang="fr"]) .art-fr{display:none!important}
 }
 @media(max-width:640px){
 .pg{--lh:29px;padding:26px 20px 44px 26px}
-.hand,.hd{font-size:21px}
-.hd h1{font-size:40px;margin-bottom:10px}
+.hand,.hd{font-size:19px}
+.hd h1{font-size:36px;margin-bottom:10px}
 .hand figure{min-height:200px;margin:14px 0 16px}
 .hand img{border-width:6px}
-.src{--lh:24px;font-size:18px}
+.src{--lh:23px;font-size:16px}
 .bk-nav{flex-wrap:wrap;margin-top:22px}
 .bk-nav .nums{order:3;width:100%;justify-content:space-between;gap:0}
 .bk-nav .nums a{flex:1;width:auto}
