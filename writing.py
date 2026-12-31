@@ -3,7 +3,8 @@
 To add an article, put these in the repository:
   writing/<slug>.en.md and <slug>.fr.md      the text (title, standfirst, byline, paragraphs, sources)
   writing/<slug>.json                        the cover colour and the nine pages: the first words of each page in both
-                                             languages, the photograph's description, and the paragraph it follows
+                                             languages, the photograph's description, the paragraph it follows and
+                                             who took it (real photographs only, never generated or staged ones)
   assets/writing/<slug>/cover.webp, 1.webp to 9.webp
 William's rule: every article has nine pages. The build stops when an article has more or fewer."""
 import glob, hashlib, html, json, os, re
@@ -87,7 +88,7 @@ def pages(typo, t, head, header, footer):
         return f"""<span class="cv" style="--cv:{a['color']}"><span class="cv-spine" aria-hidden="true"><i>William Foteping</i><i>{t('Journal', 'Journal')} {a['n']}</i></span>
 <span class="cv-face"><span class="cv-mast">Journal</span><span class="cv-line"><i>William Foteping</i><i>{t(f'Number {a["n"]}', f'Numéro {a["n"]}')}</i><i>{date(a, False)}</i></span>
 <span class="cv-photo">{img(a, 'cover', a['cover'])}</span>
-<strong>{two(a, 'title')}</strong><span class="cv-in"><i>{t('The article', typo("L'article"))}</i><b>1</b><i>{t('Sources', 'Sources')}</i><b>{PAGES}</b></span></span></span>"""
+<strong>{two(a, 'title')}</strong><span class="cv-in"><i>{t('The article', typo("L'article"))}</i><b>1</b><i>{t('Sources', 'Sources')}</i><b>{PAGES}</b><i>{t('Cover photograph', 'Photo de couverture')}</i><b>{a['cover_credit']}</b></span></span></span>"""
 
     def journal(a):
         link = f'/writing/{a["slug"]}'
@@ -104,7 +105,7 @@ def pages(typo, t, head, header, footer):
         def sheet(i):
             plan = a["pages"][i]
             def text(lang):
-                photo, out = f'<figure>{img(a, i + 1, plan["photo"], lang, " loading=\"lazy\"" if i else "")}</figure>', []
+                photo, out = f'<figure>{img(a, i + 1, plan["photo"], lang, " loading=\"lazy\"" if i else "")}<figcaption>{plan["credit"]}</figcaption></figure>', []
                 for k, (p, cont) in enumerate(a[lang]["pages"][i]):
                     if k == plan["after"]: out.append(photo)
                     out.append(f'<p{" class=\"cont\"" if cont else ""}>{line(p, lang)}</p>')
