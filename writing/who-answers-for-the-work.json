@@ -1,0 +1,15 @@
+{
+  "color": "#1C3FBF",
+  "cover": ["A fountain pen about to touch a blank sheet of paper", "Un stylo plume sur le point de toucher une feuille blanche"],
+  "pages": [
+    {"after": 1, "photo": ["A man at a table in the evening, working on his laptop under a lamp", "Un homme attablé le soir, devant son ordinateur, sous une lampe"]},
+    {"en": "We have lived with this", "fr": "À force de vivre ainsi", "after": 1, "photo": ["A hand on a calculator, between receipts and an open diary", "Une main sur une calculatrice, entre des reçus et un agenda ouvert"]},
+    {"en": "There is a second reason,", "fr": "L'autre raison est plus fine.", "after": 1, "photo": ["Network cables plugged into a rack", "Des câbles réseau branchés dans une baie"]},
+    {"en": "The second text was published", "fr": "Le deuxième texte a précédé", "after": 1, "photo": ["A roofer at work on a shingle roof", "Un couvreur au travail sur un toit de bardeaux"]},
+    {"en": "The third text appeared this month.", "fr": "Le troisième texte date de ce mois-ci.", "after": 1, "photo": ["A hand measuring a block of wood with a tape", "Une main mesure une pièce de bois avec un mètre ruban"]},
+    {"en": "With SiteProof, I can promise", "fr": "Avec SiteProof, je peux promettre", "after": 1, "photo": ["Hands connecting a water heater", "Des mains raccordent un chauffe-eau"]},
+    {"en": "Look at what happens once", "fr": "Regardez pourtant ce qui se passe", "after": 1, "photo": ["A mechanic's hand holding a worn wrench", "La main d'un mécanicien tenant une clé usée"]},
+    {"en": "There is a weakness in all this", "fr": "Il y a une faiblesse dans tout", "after": 1, "photo": ["A hand correcting a printed page with a red pen", "Une main corrige une page imprimée au stylo rouge"]},
+    {"en": "The contractor at the kitchen table was", "fr": "L'entrepreneur assis à sa table de cuisine", "after": 2, "photo": ["A hand signing at the bottom of a page", "Une main signe au bas d'une page"]}
+  ]
+}

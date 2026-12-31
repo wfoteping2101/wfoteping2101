@@ -54,6 +54,8 @@ def cover_art(seed, color, ink):
     return f'<svg class="cover-art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="300" fill="{color}"/>{"".join(out)}</svg>'
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">'
+# the same fonts served with the site: used where every page is English or French, so nothing waits on another server
+LOCAL_FONTS = '<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Inter";font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/inter.woff2) format("woff2")}@font-face{font-family:"Fraunces";font-style:normal;font-weight:300 600;font-display:swap;src:url(/assets/fonts/fraunces.woff2) format("woff2")}@font-face{font-family:"Fraunces";font-style:italic;font-weight:300 600;font-display:swap;src:url(/assets/fonts/fraunces-italic.woff2) format("woff2")}@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/jetbrains-mono.woff2) format("woff2")}</style>'
 
 NAV = [("/", "Home", "Accueil", "home"), ("/portfolio", "Portfolio", "Portfolio", "portfolio"), ("/finished-work", "Finished Work", "Travail fini", "finished"), ("/writing", "Writing", "Écrits", "writing"), ("/books", "Books", "Livres", "books"), ("/tiktok", "TikTok", "TikTok", "tiktok"), ("/services", "Services", "Services", "services"), ("/contact", "Contact", "Contact", "contact")]
 
@@ -551,8 +553,7 @@ def main():
     n = len(C.PROJECTS)
     for i, p in enumerate(C.PROJECTS): write(f"portfolio/{p['slug']}.html", page_project(p, C.PROJECTS[i - 1], C.PROJECTS[(i + 1) % n]))
     for p in C.PROJECTS: write(f"guides/{p['slug']}.html", page_guide(p))
-    for f, h in FINISHED.pages(typo, head, header, footer): write(f, h)
-    for f, h in WRITING.pages(typo, t, head, header, footer): write(f, h)
+    for f, h in [*FINISHED.pages(typo, head, header, footer), *WRITING.pages(typo, t, head, header, footer)]: write(f, h.replace(FONTS, LOCAL_FONTS))
     write("books.html", page_books())
     nb = len(C.BOOKS)
     for i, b in enumerate(C.BOOKS): write(f"books/{b['slug']}.html", page_book(b, C.BOOKS[i - 1], C.BOOKS[(i + 1) % nb]))

@@ -370,6 +370,7 @@ footer .seal-lg{display:block;width:72px;height:72px;border-radius:50%;margin:0 
 @media (max-width:720px){.sky-a{--s:150vw;right:-62vw;top:-8vh;opacity:.10}.sky-b{--s:115vw;left:-52vw;bottom:-16vh;opacity:.09}.brand .seal{width:30px;height:30px}}
 @media print{.sky{display:none}}
 @media (max-width:440px){.top .brand{font-size:17px;gap:8px}.brand .seal{width:26px;height:26px}.top .pill{padding:6px 8px}.top .tools{gap:4px}.top .burger{width:36px;height:36px}}
+@media (max-width:392px){.top .wrap{gap:8px}.top .brand{font-size:16px;gap:6px}.top .pill{padding:6px 7px;letter-spacing:.04em}.top .tools{gap:3px}}
 @media (max-width:350px){.top .brand .bname{display:none}}
 
 /* ---------- engineering record (project pages) ---------- */
